@@ -26,6 +26,12 @@ c270e8c8e03bbb1d127cd1a0d0a54f40f0cf9c56612251ac7b82d967147613aa  2026-12-22 15:
 44b6efc75cf824a4b51cddf2945ab756f3dae62609082e61b1ac2673c6f35917  2026-12-22 15:43  results/travelsettings.json
 b546bfc20a742d9b0874b0ddbb3abe2ad1fd9ecdf630ff7ac7bcf881d51ca786  2026-12-22 15:43  data/stripmaps.npz
 e14dd35b43006e6ee6c821b06a22defe4e044c8baf1eeb5f40c6079e20cecb3e  2026-12-22 16:20  protocols/XRAY_AMENDMENT.md
-7576ecdfcd5d5a5c155646eaaf9c86ad0ad8578f520015b0582d4bc172194173  2026-12-22 16:20  protocols/locked/xray_blind.py
+7576ecdfcd5d5a5c155646eaaf9c86ad0ad8578f520015b0582d4bc172194173  2026-12-22 16:20  protocols/xray_v1.py.txt
 c3f7c52c8a274607602be5a0b4a7c0b0b159f07cd24256a5c858dd1729acb8d0  2026-12-23 00:56  protocols/GLASS_TEST.md
 e6862084a579bfe97c0c5c8bc085a933428c42c73053c00ead34f2cf5e478f37  2026-12-23 00:56  protocols/locked/glass.py
+# Pre-run hardening, same rules and scoring. See XRAY_REHEARSAL.md.
+173d3062459ef2dbad551d845bc667f829f94dc2fb35389b3e7971b5b475f081  2026-12-23 21:04  protocols/locked/xray_blind.py
+4fc0cd549a698a39397320df7fe18e0c4fce24bb6ce74b2cec3177fc79642a75  2026-12-23 21:04  src/ultrasound.py
+6bf1fe0862ef18b8a154dc602cb2e8d7fc9d48a7ce1b2d5c50214e424d89cfc8  2026-12-23 21:04  src/travel.py
+63bffd1824d6b6afc14772cfba05ce6b52478d87be24a4daed2136f9760e4de2  2026-12-23 21:04  src/xray.py
+cc3194c9d6d1b41f2d882d72e453ba5ab84bacb05e5c8eea84276b17548c70fb  2026-12-23 21:04  results/xray_rehearsal.json

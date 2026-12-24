@@ -1,6 +1,6 @@
 # Rehearsal of the blind X-ray test
 
-Written 2026-12-23, after `inventory` and `rehearse` ran on TC-24-31-1, the one panel opened earlier. **No test panel has been downloaded or opened, and no scan strategy has been run on any of the six.** The [locked rules](XRAY_AMENDMENT.md) and the locked program are unchanged. This is a check of the file reading, not a result.
+Written 2026-12-23, after `inventory` and `rehearse` ran on TC-24-31-1, the one panel opened earlier. At that first rehearsal no test panel had been downloaded or opened. The [locked rules](XRAY_AMENDMENT.md) and the original program were then unchanged. This is a check of the file reading, not a result.
 
 ## It passed on the first run
 
@@ -22,3 +22,11 @@ The program also picked the orientation that the hand analysis had found from fi
 - **Size.** The five test panels are about 50 GB, and one X-ray archive alone is 26.7 GB. It may need more memory than a small laptop has.
 
 These points were found on the rehearsal panel only. They are written down before the test so that they cannot become excuses after it.
+
+## Second rehearsal before the five-panel run
+
+The updated inventory includes the five ultrasound archives and two complete held-out CT archives. Only metadata was inspected on held-out panels. The original program is preserved in [xray_v1.py.txt](xray_v1.py.txt) with its original fingerprint.
+
+Under step 3 of the amendment, version 2 replaces removable assertions with runtime errors, rejects duplicate or ambiguous inputs, verifies the exact check set, source files and rehearsal, and creates an exclusive start log. A previous start requires documented review under step 5. No scoring, scale, inclusion or decision rule changed.
+
+The repeat on TC-24-31-1 passed all five checks. Every saved value except the program digest matched the earlier rehearsal. This is still a rehearsal, with no blind result.

@@ -102,15 +102,34 @@ def test_picks_the_face_slices_from_before_loading(tmp_path):
 def test_run_refuses_without_a_rehearsal(tmp_path, monkeypatch):
     monkeypatch.setattr(X, "OUT", tmp_path / "out.json")
     monkeypatch.setattr(X, "REHEARSAL", tmp_path / "rehearsal.json")
-    with pytest.raises(AssertionError, match="rehearse"):
+    monkeypatch.setattr(X, "STARTED", tmp_path / "started.json")
+    with pytest.raises(RuntimeError, match="rehearse"):
         X.test(tmp_path)
     ready = dict(program=X.sha(X.__file__), checks=dict(a=False))
     X.REHEARSAL.write_text(json.dumps(ready))
-    with pytest.raises(AssertionError, match="did not pass"):
+    with pytest.raises(RuntimeError, match="did not pass"):
         X.test(tmp_path)
     X.REHEARSAL.write_text(json.dumps(dict(ready, program="other")))
-    with pytest.raises(AssertionError, match="changed after"):
+    with pytest.raises(RuntimeError, match="changed after"):
         X.test(tmp_path)
     X.OUT.write_text("{}")
-    with pytest.raises(AssertionError, match="already been scored"):
+    with pytest.raises(RuntimeError, match="already been scored"):
         X.test(tmp_path)
+
+
+def test_empty_checks_and_repeat_start_are_blocked(tmp_path, monkeypatch):
+    for name in ("OUT", "STARTED", "REHEARSAL"):
+        monkeypatch.setattr(X, name, tmp_path / name)
+    X.REHEARSAL.write_text(json.dumps(dict(program=X.sha(X.__file__), checks={})))
+    with pytest.raises(RuntimeError, match="did not pass"):
+        X.test(tmp_path)
+    X.STARTED.write_text("[]")
+    with pytest.raises(RuntimeError, match="previous attempt"):
+        X.test(tmp_path)
+
+
+def test_duplicate_archive(tmp_path):
+    for suffix in ("", " (1)"):
+        (tmp_path / f"bb02099887_4_1{suffix}.tar").touch()
+    with pytest.raises(RuntimeError, match="duplicate"):
+        X.archives(tmp_path, X.TEST[0])

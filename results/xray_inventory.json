@@ -90,5 +90,394 @@
    }
   },
   "other": []
+ },
+ "bb02099887_4_1.tar": {
+  "panel": "TC-24-31-2",
+  "bytes": 194375680,
+  "series": {},
+  "other": [
+   [
+    "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-31-2/UT/TC-24-31-2.mat",
+    194260738
+   ],
+   [
+    "AScan",
+    [
+     2048,
+     65621
+    ],
+    null
+   ],
+   [
+    "HeightPoints",
+    [
+     1,
+     1
+    ],
+    [
+     211.0
+    ]
+   ],
+   [
+    "PixResolution",
+    [
+     1,
+     1
+    ],
+    [
+     0.02
+    ]
+   ],
+   [
+    "SampleRate",
+    [
+     1,
+     1
+    ],
+    [
+     180000000.0
+    ]
+   ],
+   [
+    "VoltConversion",
+    [
+     1,
+     1
+    ],
+    [
+     3.0517578125e-05
+    ]
+   ],
+   [
+    "WidthPoints",
+    [
+     1,
+     1
+    ],
+    [
+     311.0
+    ]
+   ]
+  ]
+ },
+ "bb1779969g_4_1.tar": {
+  "panel": "TC-24-32-1",
+  "bytes": 195194880,
+  "series": {},
+  "other": [
+   [
+    "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-32-1/UT/TC-24-32-1.mat",
+    195087906
+   ],
+   [
+    "AScan",
+    [
+     2048,
+     65621
+    ],
+    null
+   ],
+   [
+    "HeightPoints",
+    [
+     1,
+     1
+    ],
+    [
+     211.0
+    ]
+   ],
+   [
+    "PixResolution",
+    [
+     1,
+     1
+    ],
+    [
+     0.02
+    ]
+   ],
+   [
+    "SampleRate",
+    [
+     1,
+     1
+    ],
+    [
+     180000000.0
+    ]
+   ],
+   [
+    "VoltConversion",
+    [
+     1,
+     1
+    ],
+    [
+     0.000244140625
+    ]
+   ],
+   [
+    "WidthPoints",
+    [
+     1,
+     1
+    ],
+    [
+     311.0
+    ]
+   ]
+  ]
+ },
+ "bb1779969g_5_1.tar": {
+  "panel": "TC-24-32-1",
+  "bytes": 4514805760,
+  "series": {
+   "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-32-1/CT/TC-24-32-1Stacks/AE-TC-24-32-": {
+    "count": 380,
+    "first": 1000,
+    "last": 1379,
+    "size": [
+     3053,
+     2100
+    ],
+    "mode": "RGB",
+    "tags": {
+     "282": "119.99999237060547",
+     "283": "119.99999237060547",
+     "296": "2"
+    }
+   }
+  },
+  "other": []
+ },
+ "bb2053008p_4_1.tar": {
+  "panel": "TC-24-32-2",
+  "bytes": 194529280,
+  "series": {},
+  "other": [
+   [
+    "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-32-2/UT/TC-24-32-2.mat",
+    194423195
+   ],
+   [
+    "AScan",
+    [
+     2048,
+     65621
+    ],
+    null
+   ],
+   [
+    "HeightPoints",
+    [
+     1,
+     1
+    ],
+    [
+     211.0
+    ]
+   ],
+   [
+    "PixResolution",
+    [
+     1,
+     1
+    ],
+    [
+     0.02
+    ]
+   ],
+   [
+    "SampleRate",
+    [
+     1,
+     1
+    ],
+    [
+     180000000.0
+    ]
+   ],
+   [
+    "VoltConversion",
+    [
+     1,
+     1
+    ],
+    [
+     0.000244140625
+    ]
+   ],
+   [
+    "WidthPoints",
+    [
+     1,
+     1
+    ],
+    [
+     311.0
+    ]
+   ]
+  ]
+ },
+ "bb2053008p_5_1.tar": {
+  "panel": "TC-24-32-2",
+  "bytes": 4436070400,
+  "series": {
+   "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-32-2/CT/TC-24-32-2stack/TC24-32-2s": {
+    "count": 374,
+    "first": 0,
+    "last": 373,
+    "size": [
+     3054,
+     2101
+    ],
+    "mode": "RGB",
+    "tags": {
+     "282": "119.99999237060547",
+     "283": "119.99999237060547",
+     "296": "2"
+    }
+   }
+  },
+  "other": []
+ },
+ "bb6216868t_3_1.tar": {
+  "panel": "TC-24-33-1",
+  "bytes": 209233920,
+  "series": {},
+  "other": [
+   [
+    "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-33-1/UT/TC-24-33-1.mat",
+    209129335
+   ],
+   [
+    "AScan",
+    [
+     2048,
+     70941
+    ],
+    null
+   ],
+   [
+    "HeightPoints",
+    [
+     1,
+     1
+    ],
+    [
+     221.0
+    ]
+   ],
+   [
+    "PixResolution",
+    [
+     1,
+     1
+    ],
+    [
+     0.02
+    ]
+   ],
+   [
+    "SampleRate",
+    [
+     1,
+     1
+    ],
+    [
+     180000000.0
+    ]
+   ],
+   [
+    "VoltConversion",
+    [
+     1,
+     1
+    ],
+    [
+     0.000244140625
+    ]
+   ],
+   [
+    "WidthPoints",
+    [
+     1,
+     1
+    ],
+    [
+     321.0
+    ]
+   ]
+  ]
+ },
+ "bb5227101n_3_1.tar": {
+  "panel": "TC-24-33-2",
+  "bytes": 208250880,
+  "series": {},
+  "other": [
+   [
+    "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-33-2/UT/TC-24-33-2.mat",
+    208131597
+   ],
+   [
+    "AScan",
+    [
+     2048,
+     70941
+    ],
+    null
+   ],
+   [
+    "HeightPoints",
+    [
+     1,
+     1
+    ],
+    [
+     221.0
+    ]
+   ],
+   [
+    "PixResolution",
+    [
+     1,
+     1
+    ],
+    [
+     0.02
+    ]
+   ],
+   [
+    "SampleRate",
+    [
+     1,
+     1
+    ],
+    [
+     180000000.0
+    ]
+   ],
+   [
+    "VoltConversion",
+    [
+     1,
+     1
+    ],
+    [
+     0.000244140625
+    ]
+   ],
+   [
+    "WidthPoints",
+    [
+     1,
+     1
+    ],
+    [
+     321.0
+    ]
+   ]
+  ]
  }
 }

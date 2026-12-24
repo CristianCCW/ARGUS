@@ -1,14 +1,37 @@
-# ARGUS
+# ARGUS · Adaptive inspection of aerospace composites
+
+`Python 3.12`  `PyTorch`  `Offline browser demo`  [Checks](https://github.com/CristianCCW/ARGUS/actions/workflows/checks.yml) · [Reproduction guide](docs/REPRODUCE.md)
 
 **Where is the hidden damage, and when is the answer wrong?**
 
 A dropped tool can crack a composite aircraft skin inside and leave almost no mark. ARGUS tests ways to find that damage with few measurements, on public aerospace and factory data, and reports the tests that failed next to the ones that worked.
 
-**Open [ARGUS.html](ARGUS.html).** It is one offline file for desktop and phone, with nothing to install or upload. [Paper](manuscript.pdf) · [Video](demo.mp4) · [Full results](docs/RESULTS.md)
+**[Download the interactive demo](ARGUS.html?raw=1)** · [54-second video](demo.mp4) · [Paper](manuscript.pdf) · [Full results](docs/RESULTS.md)
 
-![The ARGUS app: a holographic aircraft with the left wing selected](figures/overview.png)
+![A short sequence from the ARGUS walkthrough](figures/tour.gif)
 
-Drag the capsule from **Aircraft** to **Real scan** to go from the airframe, through the plies, into a measured ultrasound scan. Press **/** to ask ARGUS a question. Its answers are looked up in the saved results, and there is no chatbot behind them.
+### Try it in one minute
+
+1. Save **ARGUS.html** using GitHub’s download button and open it locally in Chrome. It runs offline.
+2. Drag the capsule from **Aircraft** to **Real scan**. The aircraft illustrates the inspection location. The scan comes from a measured coupon.
+3. Compare the grid and edge search at 24 readings. On six coupons, edge search improved average map overlap from **0.587 to 0.689**. The probe also traveled **382 mm versus 128 mm**. Which would you choose if motion dominated inspection time?
+4. Press **/** to explore saved answers. [See the trade-off calculation](docs/REVIEW.md).
+
+### How the replay works
+
+```mermaid
+flowchart LR
+  A[Calibrated ultrasound map] --> B[Reveal selected reading]
+  B --> C[Update damage estimate]
+  C --> D{24 readings?}
+  D -->|No| E[Choose next location]
+  E --> B
+  D -->|Yes| F[Score overlap and travel]
+  G[Reference mask] --> F
+  F --> H[Saved results and offline demo]
+```
+
+The strategy sees only visited readings. The reference enters at scoring. The separate [CT study](protocols/XRAY_AMENDMENT.md) asks whether the advantage survives a different imaging method.
 
 ## What held up
 
@@ -54,9 +77,11 @@ pytest
 
 ARGUS has never inspected an aircraft and must not be used for maintenance decisions. The camera cue in the coupon study and all probe readings in the glass-fiber study are simulated. The coupon study replays an already calibrated scan, so it shows where a probe would go and not how it would behave. Six coupons and nine panels are small samples. Edge search is a known method, applied here and not invented here. On the stiffened panel each reading was scaled with data from the complete scan. [What a skeptical reviewer would ask](docs/RESULTS.md#what-a-skeptical-reviewer-would-ask) has the numbers. The aircraft, its ribs and its plies are drawings.
 
-One comparison is still open: judging the scan strategies by X-ray CT. The [rules](protocols/XRAY_AMENDMENT.md) are locked, and none of the five test panels has been opened. The project uses public data only.
+One comparison is still open: judging the scan strategies by X-ray CT. The [rules](protocols/XRAY_AMENDMENT.md) are locked, and only archive metadata has been inspected for the five test panels. No held-out scores are available. The project uses public data only.
 
 ## Find your way around
+
+[Interview practice and contribution checklist](docs/INTERVIEW.md)
 
 | Folder | Contents |
 |---|---|

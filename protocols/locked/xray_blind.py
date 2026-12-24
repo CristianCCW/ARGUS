@@ -59,6 +59,11 @@ REHEARSAL = Path("results/xray_rehearsal.json")
 STARTED = Path("results/xray_blind_started.json")
 
 
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -69,7 +74,8 @@ def archives(folder, panel):
     found = {}
     for kind, number in (("ut", first), ("ct", first + 1)):
         hits = sorted(Path(folder).glob(f"*{PAGES[panel]}*_{number}_1*.tar"))
-        assert hits, f"{panel}: {PAGES[panel]}_{number}_1.tar is not in {folder}"
+        require(hits, f"{panel}: {PAGES[panel]}_{number}_1.tar is not in {folder}")
+        require(len(hits) == 1, f"{panel}: duplicate {kind} archives")
         found[kind] = hits[0]
     return found
 
@@ -102,7 +108,8 @@ def pick_stack(path, before=("pre", "initial", "before")):
         early = [k for k in flat if any(b in k.lower() for b in before)]
         flat = early or [k for k in flat if not re.search(r"run|post|comp|fail", k, re.I)]
     chosen = json.loads(Path("results/xray_stacks.json").read_text()) if len(flat) != 1 else {}
-    name = chosen.get(Path(path).name) or flat[0]
+    name = chosen.get(Path(path).name) or (flat[0] if len(flat) == 1 else None)
+    require(name in flat, f"Ambiguous CT series in {path}")
     return groups[name], name
 
 
@@ -131,7 +138,7 @@ def surfaces(v, turned=False):
     profile = np.median(s, (1, 2))
     carbon = float(np.median(profile[n // 3 : 2 * n // 3]))
     air = float(min(profile[:5].mean(), profile[-5:].mean()))
-    assert carbon - air > 10, "the slices do not reach air on either side"
+    require(carbon - air > 10, "the slices do not reach air on either side")
     solid = s > (air + carbon) / 2
     top = solid.argmax(0).astype(float)
     bottom = n - 1.0 - solid[::-1].argmax(0)
@@ -224,7 +231,7 @@ def waveforms(path):
             if "AScan" in f:
                 a = np.asarray(f["AScan"])
                 return a if a.shape[0] > a.shape[1] else a.T
-    raise AssertionError(f"no AScan in {path}")
+    raise RuntimeError(f"no AScan in {path}")
 
 
 def layout(env):
@@ -241,7 +248,7 @@ def layout(env):
                 steps = np.abs(np.diff(q, axis=0)).mean() + np.abs(np.diff(q, axis=1)).mean()
                 rough += steps / max(q.std(), 1e-6)
             best.append((rough, r, c))
-    assert best, f"{len(env)} positions do not fit a panel"
+    require(best, f"{len(env)} positions do not fit a panel")
     return min(best)[1:]
 
 
@@ -386,7 +393,7 @@ def windows(panels, scale, cell, count=40, seed=31):
                 O.append(np.clip(o + rng.normal(0.1, 0.13, 256), 0, 1))
                 who.append((name, mode))
                 got += 1
-            assert got == count or mode == "Clean", (name, mode, got)
+            require(got == count or mode == "Clean", (name, mode, got))
     return np.array(E), np.array(Y).transpose(1, 0, 2), np.array(O), who
 
 
@@ -431,7 +438,7 @@ def verdict(scales, count):
 
 def frozen():
     for f, h in FROZEN.items():
-        assert sha(f) == h, f + " changed after the protocol was locked"
+        require(sha(f) == h, f + " changed after the protocol was locked")
 
 
 def prepare(folder, panel, unit):
@@ -516,28 +523,55 @@ def rehearse(folder):
 
 def test(folder):
     """The five test panels. Nothing about damage or scores is shown until all are scored."""
-    assert not OUT.exists(), "These panels have already been scored"
+    require(not OUT.exists(), "These panels have already been scored")
+    require(not STARTED.exists(), "previous attempt requires documented review")
     frozen()
-    assert REHEARSAL.exists(), "rehearse on TC-24-31-1 first"
+    require(REHEARSAL.exists(), "rehearse on TC-24-31-1 first")
     ready = json.loads(REHEARSAL.read_text())
-    assert ready["program"] == sha(__file__), "the program changed after the rehearsal"
-    assert all(ready["checks"].values()), "the rehearsal did not pass"
+    require(ready["program"] == sha(__file__), "the program changed after the rehearsal")
+    expected = {
+        "known_scale_in_range",
+        "damaged_share_close",
+        "outlines_overlap",
+        "window_fits",
+        "undamaged_frame_quiet",
+    }
+    checks = ready.get("checks", {})
+    require(
+        checks.keys() == expected and all(v is True for v in checks.values()),
+        "the rehearsal did not pass",
+    )
     rules = "protocols/XRAY_AMENDMENT.md"
     listed = Path("protocols/fingerprints.txt").read_text(encoding="utf-8")
-    for f in (rules, "protocols/locked/xray_blind.py"):
-        assert sha(f) in listed, f + " is not the locked version"
+    locked = "protocols/locked/xray_blind.py"
+    require(sha(__file__) == sha(locked), "program differs from lock")
+    for f in (
+        rules,
+        locked,
+        "src/ultrasound.py",
+        "src/xray.py",
+        "src/travel.py",
+        REHEARSAL.as_posix(),
+    ):
+        require(
+            any(
+                line.split()[:1] == [sha(f)] and line.split()[-1] == f
+                for line in listed.splitlines()
+            ),
+            f + " is not the locked version",
+        )
     for p in TEST:  # every file is there and every stack is unambiguous, before anything is read
         pick_stack(archives(folder, p)["ct"])
     begun = dict(time=time.strftime("%Y-%m-%d %H:%M %z"), program=sha(__file__), rules=sha(rules))
     begun["libraries"] = {f: sha(f) for f in ("src/ultrasound.py", "src/xray.py", "src/travel.py")}
-    attempts = json.loads(STARTED.read_text()) if STARTED.exists() else []
-    STARTED.write_text(json.dumps([*attempts, begun], indent=1) + "\n")  # every start is kept
+    with STARTED.open("x") as log:
+        log.write(json.dumps([begun], indent=1) + "\n")
     panels = {}
     for p in TEST:
         print("reading", p, flush=True)
         panels[p] = prepare(folder, p, ready["info"]["ct"]["contrast"])
     cells = [view_cells(p["shape"], p["info"]["ct"]["mm"]) for p in panels.values()]
-    assert None not in cells, "an X-ray view is too small for the smallest window"
+    require(None not in cells, "an X-ray view is too small for the smallest window")
     finish(panels, min(cells), begun)
 
 
