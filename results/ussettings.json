@@ -1,0 +1,27 @@
+{
+ "mapper": {
+  "ell": 5,
+  "cut": 0.5
+ },
+ "Grid": {},
+ "Coverage": {},
+ "Camera": {},
+ "Original": {},
+ "Bayesian": {
+  "ell": 1.5,
+  "k": 8,
+  "cut": 0.5
+ },
+ "Boundary": {
+  "ell": 3,
+  "k": 2,
+  "cut": 0.5
+ },
+ "Trust": {
+  "ell": 2,
+  "k": 2,
+  "cut": 0.5,
+  "a": 0.3,
+  "rule": "edge"
+ }
+}

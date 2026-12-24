@@ -1,0 +1,63 @@
+<section id="home" hidden>
+  <h1>What held up, and what did not</h1>
+  <p id="tally"></p>
+
+  <article class="hero">
+    <div>
+      <h2>Same 24 readings, two routes</h2>
+      <p>
+        A regular grid spreads its readings evenly. Edge search aims each reading at the border of
+        the damage it has mapped so far. This is a replay on a measured carbon-fiber coupon.
+      </p>
+      <div class="row">
+        <button class="primary" id="homeScan">Take the probe</button>
+        <button id="homePlay">Pause</button>
+      </div>
+    </div>
+    <div>
+      <h3>Regular grid <output id="homeGridIou"></output></h3>
+      <canvas id="homeGrid" width="640" height="640" role="img"
+        aria-label="Damage map from a regular grid of readings"></canvas>
+    </div>
+    <div>
+      <h3>Edge search <output id="homeEdgeIou"></output></h3>
+      <canvas id="homeEdge" width="640" height="640" role="img"
+        aria-label="Damage map from readings that follow the damage edge"></canvas>
+    </div>
+  </article>
+  <p class="legend">
+    <span id="homeCount"></span>
+    <span><i style="background: #2fae9b"></i>mapped damage</span>
+    <span><i style="border: 2px solid #ff7aa2"></i>damage in the reference scan</span>
+    <span id="homeWhich"></span>
+  </p>
+
+  <article>
+    <h2>Every main claim, with its result</h2>
+    <ul id="findings"></ul>
+  </article>
+
+  <div class="two">
+    <article class="wide">
+      <h3>Does edge search beat a grid?</h3>
+      <p>
+        Gain in map overlap (IoU) with 24 of 256 readings. Lines show 95% intervals. Right of zero
+        favors edge search.
+      </p>
+      <svg id="forest" viewBox="0 0 640 262" width="100%" role="img"
+        aria-label="Gain of edge search over a regular grid in four tests"></svg>
+    </article>
+    <article>
+      <h3>What this cannot tell you</h3>
+      <p>
+        ARGUS has never inspected an aircraft. Each dataset comes from one laboratory or factory.
+        The camera cue in the coupon study is simulated, and so are the readings in the glass-fiber
+        test. The locked X-ray test of five more panels has not been run.
+      </p>
+      <p>
+        The rules of each main test were written before it was scored, with SHA-256 fingerprints
+        in the project folder. The times come from my own log. No third party witnessed them.
+      </p>
+    </article>
+  </div>
+</section>

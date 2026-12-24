@@ -1,0 +1,241 @@
+image,model,TP,FP,FN
+kos05/Part0.jpg,Logistic,0,0,0
+kos05/Part0.jpg,Extra Trees,0,4,0
+kos05/Part0.jpg,Gradient boosting,0,2,0
+kos05/Part1.jpg,Logistic,0,87,0
+kos05/Part1.jpg,Extra Trees,0,52,0
+kos05/Part1.jpg,Gradient boosting,0,58,0
+kos05/Part2.jpg,Logistic,0,22,0
+kos05/Part2.jpg,Extra Trees,0,30,0
+kos05/Part2.jpg,Gradient boosting,0,22,0
+kos05/Part3.jpg,Logistic,0,3,0
+kos05/Part3.jpg,Extra Trees,0,8,0
+kos05/Part3.jpg,Gradient boosting,0,3,0
+kos05/Part4.jpg,Logistic,0,4,0
+kos05/Part4.jpg,Extra Trees,0,2,0
+kos05/Part4.jpg,Gradient boosting,0,0,0
+kos05/Part5.jpg,Logistic,125,93,37
+kos05/Part5.jpg,Extra Trees,143,120,19
+kos05/Part5.jpg,Gradient boosting,135,85,27
+kos05/Part6.jpg,Logistic,0,3,0
+kos05/Part6.jpg,Extra Trees,0,9,0
+kos05/Part6.jpg,Gradient boosting,0,6,0
+kos05/Part7.jpg,Logistic,0,7,0
+kos05/Part7.jpg,Extra Trees,0,18,0
+kos05/Part7.jpg,Gradient boosting,0,6,0
+kos10/Part0.jpg,Logistic,0,0,0
+kos10/Part0.jpg,Extra Trees,0,9,0
+kos10/Part0.jpg,Gradient boosting,0,2,0
+kos10/Part1.jpg,Logistic,0,0,0
+kos10/Part1.jpg,Extra Trees,0,1,0
+kos10/Part1.jpg,Gradient boosting,0,0,0
+kos10/Part2.jpg,Logistic,0,6,0
+kos10/Part2.jpg,Extra Trees,0,0,0
+kos10/Part2.jpg,Gradient boosting,0,0,0
+kos10/Part3.jpg,Logistic,355,184,69
+kos10/Part3.jpg,Extra Trees,335,220,89
+kos10/Part3.jpg,Gradient boosting,360,326,64
+kos10/Part4.jpg,Logistic,0,0,0
+kos10/Part4.jpg,Extra Trees,0,0,0
+kos10/Part4.jpg,Gradient boosting,0,1,0
+kos10/Part5.jpg,Logistic,0,0,0
+kos10/Part5.jpg,Extra Trees,0,0,0
+kos10/Part5.jpg,Gradient boosting,0,0,0
+kos10/Part6.jpg,Logistic,0,5,0
+kos10/Part6.jpg,Extra Trees,0,5,0
+kos10/Part6.jpg,Gradient boosting,0,0,0
+kos10/Part7.jpg,Logistic,0,1,0
+kos10/Part7.jpg,Extra Trees,0,0,0
+kos10/Part7.jpg,Gradient boosting,0,0,0
+kos15/Part0.jpg,Logistic,0,0,0
+kos15/Part0.jpg,Extra Trees,0,0,0
+kos15/Part0.jpg,Gradient boosting,0,0,0
+kos15/Part1.jpg,Logistic,0,10,0
+kos15/Part1.jpg,Extra Trees,0,6,0
+kos15/Part1.jpg,Gradient boosting,0,4,0
+kos15/Part2.jpg,Logistic,0,0,0
+kos15/Part2.jpg,Extra Trees,0,0,0
+kos15/Part2.jpg,Gradient boosting,0,0,0
+kos15/Part3.jpg,Logistic,298,148,94
+kos15/Part3.jpg,Extra Trees,326,93,66
+kos15/Part3.jpg,Gradient boosting,327,145,65
+kos15/Part4.jpg,Logistic,0,0,0
+kos15/Part4.jpg,Extra Trees,0,0,0
+kos15/Part4.jpg,Gradient boosting,0,0,0
+kos15/Part5.jpg,Logistic,0,0,0
+kos15/Part5.jpg,Extra Trees,0,3,0
+kos15/Part5.jpg,Gradient boosting,0,1,0
+kos15/Part6.jpg,Logistic,0,0,0
+kos15/Part6.jpg,Extra Trees,0,10,0
+kos15/Part6.jpg,Gradient boosting,0,1,0
+kos15/Part7.jpg,Logistic,0,0,0
+kos15/Part7.jpg,Extra Trees,0,0,0
+kos15/Part7.jpg,Gradient boosting,0,0,0
+kos20/Part0.jpg,Logistic,0,0,0
+kos20/Part0.jpg,Extra Trees,0,3,0
+kos20/Part0.jpg,Gradient boosting,0,1,0
+kos20/Part1.jpg,Logistic,0,1,0
+kos20/Part1.jpg,Extra Trees,0,2,0
+kos20/Part1.jpg,Gradient boosting,0,1,0
+kos20/Part2.jpg,Logistic,0,3,0
+kos20/Part2.jpg,Extra Trees,0,15,0
+kos20/Part2.jpg,Gradient boosting,0,2,0
+kos20/Part3.jpg,Logistic,0,0,0
+kos20/Part3.jpg,Extra Trees,0,1,0
+kos20/Part3.jpg,Gradient boosting,0,0,0
+kos20/Part4.jpg,Logistic,162,4,265
+kos20/Part4.jpg,Extra Trees,158,5,269
+kos20/Part4.jpg,Gradient boosting,151,5,276
+kos20/Part5.jpg,Logistic,0,41,0
+kos20/Part5.jpg,Extra Trees,0,15,0
+kos20/Part5.jpg,Gradient boosting,0,16,0
+kos20/Part6.jpg,Logistic,0,0,0
+kos20/Part6.jpg,Extra Trees,0,0,0
+kos20/Part6.jpg,Gradient boosting,0,0,0
+kos20/Part7.jpg,Logistic,0,2,0
+kos20/Part7.jpg,Extra Trees,0,4,0
+kos20/Part7.jpg,Gradient boosting,0,0,0
+kos25/Part0.jpg,Logistic,0,4,0
+kos25/Part0.jpg,Extra Trees,0,7,0
+kos25/Part0.jpg,Gradient boosting,0,2,0
+kos25/Part1.jpg,Logistic,0,0,0
+kos25/Part1.jpg,Extra Trees,0,1,0
+kos25/Part1.jpg,Gradient boosting,0,0,0
+kos25/Part2.jpg,Logistic,0,0,0
+kos25/Part2.jpg,Extra Trees,0,2,0
+kos25/Part2.jpg,Gradient boosting,0,0,0
+kos25/Part3.jpg,Logistic,0,0,0
+kos25/Part3.jpg,Extra Trees,0,0,0
+kos25/Part3.jpg,Gradient boosting,0,0,0
+kos25/Part4.jpg,Logistic,93,2,241
+kos25/Part4.jpg,Extra Trees,173,7,161
+kos25/Part4.jpg,Gradient boosting,124,7,210
+kos25/Part5.jpg,Logistic,0,0,0
+kos25/Part5.jpg,Extra Trees,0,19,0
+kos25/Part5.jpg,Gradient boosting,0,9,0
+kos25/Part6.jpg,Logistic,0,23,0
+kos25/Part6.jpg,Extra Trees,0,24,0
+kos25/Part6.jpg,Gradient boosting,0,19,0
+kos25/Part7.jpg,Logistic,0,0,0
+kos25/Part7.jpg,Extra Trees,0,7,0
+kos25/Part7.jpg,Gradient boosting,0,0,0
+kos30/Part0.jpg,Logistic,258,74,140
+kos30/Part0.jpg,Extra Trees,266,35,132
+kos30/Part0.jpg,Gradient boosting,272,82,126
+kos30/Part1.jpg,Logistic,0,0,0
+kos30/Part1.jpg,Extra Trees,0,0,0
+kos30/Part1.jpg,Gradient boosting,0,0,0
+kos30/Part2.jpg,Logistic,0,0,0
+kos30/Part2.jpg,Extra Trees,0,0,0
+kos30/Part2.jpg,Gradient boosting,0,0,0
+kos30/Part3.jpg,Logistic,0,2,0
+kos30/Part3.jpg,Extra Trees,0,2,0
+kos30/Part3.jpg,Gradient boosting,0,0,0
+kos30/Part4.jpg,Logistic,0,1,0
+kos30/Part4.jpg,Extra Trees,0,4,0
+kos30/Part4.jpg,Gradient boosting,0,1,0
+kos30/Part5.jpg,Logistic,0,4,0
+kos30/Part5.jpg,Extra Trees,0,3,0
+kos30/Part5.jpg,Gradient boosting,0,3,0
+kos30/Part6.jpg,Logistic,0,7,0
+kos30/Part6.jpg,Extra Trees,0,7,0
+kos30/Part6.jpg,Gradient boosting,0,2,0
+kos30/Part7.jpg,Logistic,0,0,0
+kos30/Part7.jpg,Extra Trees,0,0,0
+kos30/Part7.jpg,Gradient boosting,0,0,0
+kos35/Part0.jpg,Logistic,0,0,0
+kos35/Part0.jpg,Extra Trees,0,0,0
+kos35/Part0.jpg,Gradient boosting,0,0,0
+kos35/Part1.jpg,Logistic,0,0,0
+kos35/Part1.jpg,Extra Trees,0,0,0
+kos35/Part1.jpg,Gradient boosting,0,0,0
+kos35/Part2.jpg,Logistic,0,0,0
+kos35/Part2.jpg,Extra Trees,0,0,0
+kos35/Part2.jpg,Gradient boosting,0,0,0
+kos35/Part3.jpg,Logistic,0,0,0
+kos35/Part3.jpg,Extra Trees,0,0,0
+kos35/Part3.jpg,Gradient boosting,0,0,0
+kos35/Part4.jpg,Logistic,0,0,0
+kos35/Part4.jpg,Extra Trees,0,1,0
+kos35/Part4.jpg,Gradient boosting,0,3,0
+kos35/Part5.jpg,Logistic,34,0,224
+kos35/Part5.jpg,Extra Trees,33,0,225
+kos35/Part5.jpg,Gradient boosting,34,1,224
+kos35/Part6.jpg,Logistic,0,0,0
+kos35/Part6.jpg,Extra Trees,0,1,0
+kos35/Part6.jpg,Gradient boosting,0,0,0
+kos35/Part7.jpg,Logistic,0,0,0
+kos35/Part7.jpg,Extra Trees,0,2,0
+kos35/Part7.jpg,Gradient boosting,0,0,0
+kos40/Part0.jpg,Logistic,0,0,0
+kos40/Part0.jpg,Extra Trees,0,0,0
+kos40/Part0.jpg,Gradient boosting,0,0,0
+kos40/Part1.jpg,Logistic,0,8,0
+kos40/Part1.jpg,Extra Trees,0,1,0
+kos40/Part1.jpg,Gradient boosting,0,3,0
+kos40/Part2.jpg,Logistic,0,0,0
+kos40/Part2.jpg,Extra Trees,0,0,0
+kos40/Part2.jpg,Gradient boosting,0,0,0
+kos40/Part3.jpg,Logistic,0,0,0
+kos40/Part3.jpg,Extra Trees,0,0,0
+kos40/Part3.jpg,Gradient boosting,0,0,0
+kos40/Part4.jpg,Logistic,0,0,0
+kos40/Part4.jpg,Extra Trees,0,0,0
+kos40/Part4.jpg,Gradient boosting,0,0,0
+kos40/Part5.jpg,Logistic,327,8,207
+kos40/Part5.jpg,Extra Trees,355,20,179
+kos40/Part5.jpg,Gradient boosting,358,42,176
+kos40/Part6.jpg,Logistic,0,0,0
+kos40/Part6.jpg,Extra Trees,0,0,0
+kos40/Part6.jpg,Gradient boosting,0,1,0
+kos40/Part7.jpg,Logistic,0,0,0
+kos40/Part7.jpg,Extra Trees,0,0,0
+kos40/Part7.jpg,Gradient boosting,0,0,0
+kos45/Part0.jpg,Logistic,0,82,0
+kos45/Part0.jpg,Extra Trees,0,58,0
+kos45/Part0.jpg,Gradient boosting,0,62,0
+kos45/Part1.jpg,Logistic,0,0,0
+kos45/Part1.jpg,Extra Trees,0,0,0
+kos45/Part1.jpg,Gradient boosting,0,3,0
+kos45/Part2.jpg,Logistic,0,0,0
+kos45/Part2.jpg,Extra Trees,0,0,0
+kos45/Part2.jpg,Gradient boosting,0,0,0
+kos45/Part3.jpg,Logistic,113,4,444
+kos45/Part3.jpg,Extra Trees,130,0,427
+kos45/Part3.jpg,Gradient boosting,137,0,420
+kos45/Part4.jpg,Logistic,0,0,0
+kos45/Part4.jpg,Extra Trees,0,0,0
+kos45/Part4.jpg,Gradient boosting,0,0,0
+kos45/Part5.jpg,Logistic,0,0,0
+kos45/Part5.jpg,Extra Trees,0,0,0
+kos45/Part5.jpg,Gradient boosting,0,0,0
+kos45/Part6.jpg,Logistic,0,36,0
+kos45/Part6.jpg,Extra Trees,0,15,0
+kos45/Part6.jpg,Gradient boosting,0,21,0
+kos45/Part7.jpg,Logistic,0,0,0
+kos45/Part7.jpg,Extra Trees,0,0,0
+kos45/Part7.jpg,Gradient boosting,0,0,0
+kos50/Part0.jpg,Logistic,0,0,0
+kos50/Part0.jpg,Extra Trees,0,0,0
+kos50/Part0.jpg,Gradient boosting,0,0,0
+kos50/Part1.jpg,Logistic,0,0,0
+kos50/Part1.jpg,Extra Trees,0,0,0
+kos50/Part1.jpg,Gradient boosting,0,0,0
+kos50/Part2.jpg,Logistic,0,0,0
+kos50/Part2.jpg,Extra Trees,0,0,0
+kos50/Part2.jpg,Gradient boosting,0,0,0
+kos50/Part3.jpg,Logistic,0,0,0
+kos50/Part3.jpg,Extra Trees,0,3,0
+kos50/Part3.jpg,Gradient boosting,0,1,0
+kos50/Part4.jpg,Logistic,0,0,544
+kos50/Part4.jpg,Extra Trees,1,0,543
+kos50/Part4.jpg,Gradient boosting,4,0,540
+kos50/Part5.jpg,Logistic,0,0,0
+kos50/Part5.jpg,Extra Trees,0,0,0
+kos50/Part5.jpg,Gradient boosting,0,0,0
+kos50/Part6.jpg,Logistic,0,0,0
+kos50/Part6.jpg,Extra Trees,0,0,0
+kos50/Part6.jpg,Gradient boosting,0,3,0
+kos50/Part7.jpg,Logistic,0,0,0
+kos50/Part7.jpg,Extra Trees,0,0,0
+kos50/Part7.jpg,Gradient boosting,0,0,0

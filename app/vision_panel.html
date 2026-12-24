@@ -1,0 +1,175 @@
+<section id="visionLab" hidden>
+  <div class="tag">Real factory photographs, KolektorSDD, 80 held-out views</div>
+  <h1>Can you spot the defect?</h1>
+  <p>
+    Inspect an industrial surface. Compare the model with the human annotation, then try a defect it
+    mostly missed or a false alarm.
+  </p>
+  <div class="row">
+    <select id="photo" aria-label="Test image"></select>
+    <button id="good">Clear example</button>
+    <button id="miss">Mostly missed</button>
+    <button id="falseCase">False alarm</button>
+    <button id="rerun">Run model locally</button>
+  </div>
+  <div class="row">
+    <label for="method">Model</label>
+    <select id="method">
+      <option>Extra Trees</option>
+      <option>U-Net</option>
+    </select>
+    <button id="explain">Explain peak pixel</button>
+  </div>
+
+  <div class="views">
+    <article>
+      <h3>Photograph</h3>
+      <canvas id="raw" width="160" height="400" role="img" aria-label="Photograph"></canvas>
+    </article>
+    <article>
+      <h3>Prediction</h3>
+      <canvas id="seg" width="160" height="400" role="img"
+        aria-label="Photograph with predicted defect pixels marked"></canvas>
+    </article>
+    <article>
+      <h3>Reference</h3>
+      <canvas id="refMask" width="160" height="400" role="img"
+        aria-label="Photograph with annotated defect pixels marked"></canvas>
+    </article>
+    <article id="controls">
+      <small id="src"></small>
+      <output id="alarm"></output>
+      <p id="region"></p>
+      <label for="cut">Score threshold · <span id="point"></span></label>
+      <input type="range" min="1" max="255" id="cut">
+      <div class="row">
+        <button id="restore">Default</button>
+        <button id="maskSave">Save mask</button>
+      </div>
+      <p><b>Mint</b> marks predicted pixels. <mark>Pink</mark> marks annotated pixels.</p>
+      <small>Mask overlap · IoU</small>
+      <output id="overlap"></output>
+      <p id="counts"></p>
+      <small id="engine"></small>
+    </article>
+  </div>
+
+  <article>
+    <h3>What drove the tree score?</h3>
+    <p id="whyPixel">Click the photograph or prediction to trace a pixel through all 24 trees.</p>
+    <div id="bars"></div>
+  </article>
+
+  <article>
+    <h3>Try a local image</h3>
+    <p>
+      Choose a narrow, upright surface crop. Inference stays on this device. Images are converted to
+      grayscale and resized to 160 × 400. Unrelated materials and camera setups are outside the
+      training distribution.
+    </p>
+    <input id="upload" class="away" type="file" accept="image/jpeg,image/png,image/webp">
+    <label class="button" for="upload">Choose an image</label>
+    <span id="notice" role="status"></span>
+  </article>
+
+  <article class="results">
+    <div class="tag">Frozen test results. The slider does not change them</div>
+    <h2>Four models, ten held-out parts</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Val IoU</th>
+          <th>Test IoU</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>Dice</th>
+        </tr>
+      </thead>
+      <tbody id="models"></tbody>
+    </table>
+    <p id="interpret"></p>
+    <h3>Would this photo be sent for review?</h3>
+    <p id="triageText"></p>
+    <p>
+      These are industrial component images, separate from the ultrasound recordings and synthetic
+      scan challenge. No aircraft validation.
+    </p>
+    <small>
+      Tabernik et al. ·
+      <a href="https://www2.vicos.si/resources/kolektorsdd/">ViCoS / Kolektor Group</a> · resized
+      images, masks and derived overlays ·
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
+    </small>
+  </article>
+
+  <article class="results">
+    <div class="tag">Stress tests with fixed thresholds</div>
+    <h2>What changes under new conditions?</h2>
+    <p>
+      Mask overlap (IoU). Seed columns show the mean, with the lowest and highest run in brackets.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Condition</th>
+          <th>Extra Trees</th>
+          <th>U-Net in this app</th>
+          <th>Plain training · 3 seeds</th>
+          <th>Lighting training · 3 seeds</th>
+        </tr>
+      </thead>
+      <tbody id="stressRows"></tbody>
+    </table>
+    <p id="netInfo"></p>
+  </article>
+
+  <article class="results">
+    <div class="tag">Blind test on KolektorSDD2, scored once</div>
+    <h2>What happens on a product it has never seen?</h2>
+    <p>
+      The rules and model files were locked before any of these 1,004 images was opened. Mask overlap
+      (IoU).
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Original product</th>
+          <th>New product</th>
+        </tr>
+      </thead>
+      <tbody id="blindRows"></tbody>
+    </table>
+    <p>
+      The frozen models did not transfer. The new photographs are much darker and show a different
+      material. Training on both products recovered part of the gap on the new one and lost ground on
+      the original.
+    </p>
+    <h3>Trained for that product</h3>
+    <p>
+      Same 1,004 images. These networks trained on its official training split. Average precision (AP)
+      asks how well defective images rank above clean ones.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Image AP</th>
+          <th>Mask overlap</th>
+          <th>Defects missed</th>
+          <th>False alarms</th>
+        </tr>
+      </thead>
+      <tbody id="publishedRows"></tbody>
+    </table>
+    <p>
+      About level with the published result. These test images had been scored before with other
+      models, so this is not a blind test. The larger networks are not in this app.
+    </p>
+    <small>
+      Božič et al. (2021) · <a href="https://www.vicos.si/resources/kolektorsdd2/">KolektorSDD2</a> ·
+      CC BY-NC-SA 4.0 · images not included here
+    </small>
+  </article>
+</section>

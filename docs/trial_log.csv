@@ -1,0 +1,1 @@
+study_id,specimen_id,lot_id,run_id,order,route,code_version,calibration_id,calibration_seconds,calibration_points,budget_type,budget_value,positions_completed,elapsed_seconds,measured_distance_mm,registration_error_mm,status,deviation,prediction_file,reference_id,unblinded_utc,tp_cells,fp_cells,fn_cells

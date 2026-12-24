@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ARGUS tests ways to find hidden damage in composite aircraft structure, on real public data, and reports what failed.">
+<meta name="theme-color" content="#050b14">
+<title>ARGUS · Finding hidden damage</title>
+<style>
+{{style}}
+</style>
+</head>
+<body>
+<header>
+  <button id="brand" aria-label="ARGUS, back to the aircraft">
+    <svg viewBox="0 0 40 20" width="40" height="20" aria-hidden="true">
+      <rect x="1" y="1" width="38" height="18" rx="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M20 1h10a9 9 0 0 1 0 18H20z" fill="#ffb454"/>
+      <circle cx="10.5" cy="10" r="3.2" fill="currentColor"/>
+    </svg>
+    ARGUS
+  </button>
+  <nav aria-label="Sections">
+    <button id="airTab">Aircraft</button>
+    <button id="homeTab">Results</button>
+    <button id="scanTab">Ultrasound</button>
+    <button id="dentTab">Dents</button>
+    <button id="visionTab">Surface AI</button>
+    <button id="xrayTab">X-ray</button>
+    <button id="simTab">Challenge</button>
+    <button id="labTab">Signals</button>
+  </nav>
+  <button id="askOpen">Ask ARGUS <kbd>/</kbd></button>
+</header>
+<main>
+{{panels}}
+</main>
+<footer>
+  <p>
+    Research prototype. ARGUS has never inspected an aircraft and must not be used for
+    maintenance decisions. Everything runs in this file. Nothing is uploaded.
+  </p>
+  <button onclick="print()">Print this page</button>
+</footer>
+
+<dialog id="ask" aria-labelledby="askTitle">
+  <form id="askForm">
+    <h2 id="askTitle">Ask ARGUS</h2>
+    <button type="button" id="askVoice" aria-pressed="false">Read aloud</button>
+    <button type="button" id="askClose" aria-label="Close">Close</button>
+    <input id="askText" type="text" autocomplete="off" aria-label="Your question"
+      placeholder="Does edge search beat a grid?">
+  </form>
+  <div id="askAnswer" aria-live="polite"></div>
+  <div id="askMore"></div>
+  <p class="fine">
+    Answers are looked up in the saved results of this project. There is no chatbot behind it and
+    it works offline.
+  </p>
+</dialog>
+
+{{stores}}
+<script>
+{{script}}
+</script>
+</body>
+</html>

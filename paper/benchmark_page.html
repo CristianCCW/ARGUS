@@ -1,0 +1,12 @@
+<section><header>ARGUS &nbsp; / &nbsp; PUBLISHED BENCHMARK</header><h1>Measured against published work</h1>
+<p>The earlier pages used custom splits, so their scores cannot be compared with other papers. Here we trained on the official KolektorSDD2 training split and scored the official test split. The published fully supervised result is 95.4% image average precision (AP) [4]. AP measures how well defective images rank above clean ones.</p>
+<p>The network is a ResNet-18 encoder [12] with a small decoder, given color images at 640 × 224. Three runs started from ImageNet weights and one from random weights. Every fifth training image was held out to choose the epoch and all cutoffs. The protocol was locked before training.</p>
+<img src="[[benchfig]]" style="width:100%;display:block;margin:6px 0">
+<figcaption>Figure 5. Five defective test images, at the 10th, 30th, 50th, 70th and 90th percentile of image score for seed 38. Each is shown plain, then with the annotation outlined in pink and the network in green.</figcaption>
+<table><tr><th>Network</th><th>Image AP (95%)</th><th>Pixel IoU</th><th>Missed</th><th>False alarms</th></tr>
+[[bseeds]][[bsmall]]</table>
+<h2>About level with published work</h2>
+<p>The three pretrained runs averaged [[bap]] AP, against 95.4% published. Single runs ranged from [[bmin]] to [[bmax]], so the small gap means nothing. Pixel IoU averaged [[biou]], and the same network from a random start reached [[bscratch]] AP and [[bscratchiou]] IoU. At cutoffs chosen on held-out training images, the pretrained runs missed an average of [[bmiss]] of 110 defective images and raised [[bfalse]] false alarms on 894 clean ones.</p>
+<h2>How to read this</h2>
+<p>This test split is not fresh. We had scored it twice before with other models, and those results motivated this work, but no test image or score was used to choose anything here. The published network has a different design and used the full training split, so 95.4% is a reference point, not a controlled comparison. With one random-start run, the size of the gain from pretraining is uncertain. Intervals resample test images only.</p>
+<footer>05 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Adapted KolektorSDD2 images &nbsp; / &nbsp; ViCoS, Kolektor &nbsp; / &nbsp; CC BY-NC-SA 4.0</footer></section>

@@ -1,0 +1,2 @@
+# Keep every file byte for byte. The fingerprints in protocols/ depend on it.
+* -text

@@ -1,0 +1,171 @@
+<!doctype html><meta charset=utf-8><title>ARGUS: Finding defects under changing conditions, with a camera and with ultrasound</title>
+<style>
+@page{size:letter;margin:0}*{box-sizing:border-box}body{color:#172e3c;font:14px/1.45 'Segoe UI';margin:0;background:#eee}section{width:816px;height:1056px;margin:auto;padding:46px 63px 34px;display:flex;flex-direction:column;background:white;break-after:page}section:last-child{break-after:auto}header,footer{color:#006e67;font: bold 13px Consolas;letter-spacing:1px;border-bottom:2px solid #1b9486;padding:0 0 12px}footer{margin-top:auto;border:0;border-top:1px solid #bfd5d8;padding:10px 0 0;font-size:11px;letter-spacing:.3px}h1{font: bold 29px/1.12 'Segoe UI';margin:14px 0 8px;letter-spacing:-1px}h2{font-size:17.5px;margin:9px 0 2px}p{margin:3px 0 7px}strong,a{color:#006d66}.lead{font-size:16px;background:#eaf6f4;padding:15px 18px;border-left:4px solid #168979}figure{margin:8px 0 4px;display:flex;gap:10px}figure img{height:124px;object-fit:cover}img{width:165px;display:block;margin-bottom:5px}small,figcaption{font-size:13px;color:#395668}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:6px 0}td,th{text-align:right;white-space:nowrap;padding:6px 9px;border-bottom:1px solid #dbe5e8}th{background:#173440;color:white}td:first-child,th:first-child{text-align:left}tr.best{background:#e3f6f1;font-weight:bold}ol{padding-left:20px;font-size:12px;margin:6px 0;line-height:1.35}li{margin:2px 0}.newp img{width:100%;display:block;margin:6px 0}.scanfig{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0}.scanfig img{width:100%;image-rendering:pixelated;display:block}.bars{margin:10px 0 4px}.bars div{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;margin:7px 0;font-size:13px}svg{display:block}
+</style>
+<section><header>ARGUS &nbsp; / &nbsp; TECHNICAL MANUSCRIPT &nbsp; &nbsp; • &nbsp; &nbsp; RESEARCH PROTOTYPE</header>
+<h1>Finding defects under changing conditions, with a camera and with ultrasound</h1>
+<p class=lead>On 80 industrial views from ten held-out parts, the selected U-Net reached <strong>[[net]] mask overlap</strong>, compared with [[et]] for Extra Trees. Across three training seeds, adding lighting variation to training changed overlap in dim light from [[pdim]] to <strong>[[rdim]]</strong>. On a new product scored blind, overlap fell to <strong>[[bnet]]</strong>.</p>
+<h2>Abstract</h2>
+<p>We compared four models on KolektorSDD [1] under five controlled image changes, with three seeds per training recipe. The selected U-Net gained [[gain]] percentage points over Extra Trees on the original test images, with a 95% paired bootstrap interval of [[g0]] to [[g1]] points. Lighting augmentation changed dim-light overlap by [[ddim]] points ([[ddim0]] to [[ddim1]]) and original-image overlap by [[dorig]] points ([[dorig0]] to [[dorig1]]). A single blind test on KolektorSDD2 [4] gave [[bnet]]. A larger network trained on that product averaged [[bap]] image average precision, against 95.4% published, on test images we had scored before. On measured ultrasound from impacted carbon-fiber coupons [5], searching along the damage edge reached [[edge]] overlap with 24 of 256 readings, against [[grid]] for a regular grid, but the gain was not confirmed on a stiffened panel [10]. With the same settings it also led on nine traced damage outlines in glass fiber from another laboratory [13], where the readings were simulated ([[gledge]] against [[glgrid]]). On 113 held-back coupons [8, 9], the measured shape of a dent predicted hidden damage size better than its depth ([[dshape]] against [[ddepth]] mm error), but only at a familiar plate thickness. None of this is evidence for aircraft use.</p>
+<h2>Where the gain comes from</h2>
+[[crops0]]
+<figcaption>Figure 1. Corresponding crops from kos40/Part5. Orange shows Extra Trees, green shows U-Net and pink shows the annotation. The U-Net captured [[good]] labeled pixels across the full view.</figcaption>
+[[crops1]]
+<figcaption>Figure 2. The same comparison for kos50/Part4, a hard case. Extra Trees recovered [[hardtree]] labeled pixels and the U-Net [[hard]]. Crops are centered on annotations only for display.</figcaption>
+<footer>01 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Adapted KolektorSDD images &nbsp; / &nbsp; ViCoS and Kolektor Group &nbsp; / &nbsp; CC BY-NC-SA 4.0</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; METHODS AND RESULTS</header><h1>Evaluating unseen components</h1>
+<h2>Data and model selection</h2>
+<p>We grouped 399 views by physical part. Numeric IDs modulo five assigned remainder zero to test, one to validation and the others to training. This yielded 240, 79 and 80 images respectively. Grayscale photographs were resized to 160 × 400 using Lanczos filtering. Masks were box-averaged and thresholded at 64/255. This custom protocol changes thin boundaries and differs from the published benchmark.</p>
+<p>Classical models used 22 intensity, contrast and neighborhood features. We sampled all defect pixels and up to 520 random pixels per training image. The two-level U-Net [2] used 8, 16 and 32 channels, paired 3 × 3 convolutions with batch normalization and ReLU, max pooling, nearest-neighbor expansion and concatenated skip connections.</p>
+<p>Training used 16 epochs of 24 batches of twelve 64 × 64 crops, half of them sampled around a defect. AdamW used a 0.003 learning rate with Dice loss plus binary cross-entropy weighted sevenfold for positives. The <b>plain</b> recipe used random flips and brightness offsets. The <b>lighting</b> recipe added random exposure (×0.5–1.5), sensor noise (σ up to 12/255) and blur (σ up to 1.5 px), and chose its epoch and cutoff on validation views at three exposures (×0.6, ×1, ×1.35) instead of one.</p>
+<p>The deployment rule was written before any of these new networks was scored on test images: use the lighting seed with the best three-exposure validation score, unless its clean validation overlap fell more than one point below the plain average. It selected [[pick]], epoch [[epoch]], cutoff [[cut]]/255. Scores are uncalibrated.</p>
+<h2>Test results at frozen cutoffs</h2>
+<table><tr><th>Model</th><th>Validation IoU</th><th>Test IoU</th><th>Precision</th><th>Recall</th></tr>
+<tr><td>Logistic regression</td><td>26.3%</td><td>36.0%</td><td>66.8%</td><td>43.8%</td></tr>
+<tr><td>Gradient boosting</td><td>28.1%</td><td>38.2%</td><td>66.6%</td><td>47.2%</td></tr>
+<tr><td>Extra Trees</td><td>28.9%</td><td>39.3%</td><td>69.2%</td><td>47.6%</td></tr>
+<tr class=best><td>U-Net, selected</td><td>[[val]]</td><td>[[net]]</td><td>[[prec]]</td><td>[[rec]]</td></tr></table>
+<p>Intersection over union (IoU) divides correctly marked pixels by all pixels in either mask. Pooling over images counts false positives on clean views and weights larger defects more heavily. The selected U-Net produced [[tp]] true positives, [[fp]] false positives and [[fn]] false negatives, and marked at least one pixel on [[marked]] of [[clean]] clean views. Resampling the ten test parts 5,000 times gave a 95% interval of [[u0]]–[[u1]]% for its IoU.</p>
+<h2>Which connections matter?</h2>
+<p>Zeroing the coarse skip features at inference changed IoU to [[coarse]]. Zeroing only the fine skip features changed it to [[fine]]. This intervention creates unusual activations and cannot predict how a model trained without those connections would perform.</p>
+<footer>02 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Bootstrap intervals capture test-part sampling only</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; ROBUSTNESS</header><h1>When the image changes</h1>
+<p>All models used fixed cutoffs and identical perturbed inputs. Perturbations were applied separately after resizing. Camera tilt was approximated by rotating image and reference together with reflected borders. U-Net columns average three training seeds.</p>
+<table><tr><th>Test IoU</th><th>Extra Trees</th><th>Plain U-Net</th><th>Lighting U-Net</th><th>Change (95% interval)</th></tr>
+[[rows]]</table>
+<p>Intervals resample test parts and average the seeds within each draw. CrackForest images are not grouped by part, so no interval is given. Changes are in percentage points.</p>
+<h2>How much does the training seed matter?</h2>
+<div class=bars>[[strip]]</div>
+<figcaption>Figure 3. Each dot is one trained network. Open dots are the plain recipe, filled dots the lighting recipe. The scale runs from 0 to 80% IoU.</figcaption>
+<h2>Reading the result</h2>
+<p>On original images the plain recipe ranged from [[pmin]] to [[pmax]] across seeds, and the lighting recipe from [[rmin]] to [[rmax]]. A single training run is therefore a weak basis for claims about small differences. In dim light the plain networks averaged [[pfp]] false-positive pixels and the lighting networks [[rfp]].</p>
+<p>The dim, bright, blur and noise tests resemble the augmentations used in training, so these rows measure robustness to anticipated changes. Tilt and road images were not represented in training. Only the dim and noise intervals exclude zero. Blur did not improve even though blur was part of the lighting recipe, and overlap on road cracks was lower.</p>
+<footer>03 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Three seeds per recipe &nbsp; / &nbsp; ten held-out parts</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; BLIND TEST</header><h1>A new product, scored once</h1>
+<p>KolektorSDD2 [4] shows a different product from the same company, photographed in color. The protocol, model file and cutoffs were fixed and fingerprinted before any of its images was opened. We then scored the official 1,004-image test split, which has 110 defective images, one time.</p>
+<div class=newp>[[newproduct]]</div>
+<figcaption>Figure 4. Left, a KolektorSDD part. The other four are defective KolektorSDD2 images. Typical brightness fell from about 182 to 43 on a 255 scale.</figcaption>
+<h2>Frozen models</h2>
+<table><tr><th>Trained on KolektorSDD only</th><th>IoU (95% interval)</th><th>Precision</th><th>Recall</th><th>Image AP</th><th>AUROC</th></tr>
+[[brows]]</table>
+<p>Both models failed. The U-Net marked at least one true defect pixel in 25 of 110 defective images and raised false pixels in 109 of 894 clean ones. Extra Trees ranked images better but still outlined almost nothing. The lighting recipe covered exposures down to half brightness. These images are darker than that, with different texture and defect types, and this test cannot separate those causes. Image AP and AUROC use the highest pixel score in each image. Intervals resample images.</p>
+<h2>Does training on both products fix it?</h2>
+<p>The second phase, also written in advance, trained the same small network on both training sets, with half of each batch from each product. The one-product scores are the lighting recipe’s three-seed mean for KolektorSDD and the single frozen model for KolektorSDD2.</p>
+<table><tr><th>Test IoU</th><th>One product</th><th>Both products, three-seed mean</th><th>Seeds</th></tr>
+[[crows]]</table>
+<p>[[ctext]]</p>
+<footer>04 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Adapted KolektorSDD / SDD2 images &nbsp; / &nbsp; ViCoS, Kolektor &nbsp; / &nbsp; CC BY-NC-SA 4.0</footer></section>
+[[benchpage]]
+<section><header>ARGUS &nbsp; / &nbsp; MEASURED ULTRASOUND</header><h1>Choosing where to scan</h1>
+<p>Nine carbon-fiber coupons were struck at 2.5 to 20 J and scanned by Cranfield University in 2018 with a 5 MHz wheel probe and in 2020 with a 10 MHz array [5]. Damage weakens the echo from the back wall. A strategy reads the 2020 scan one 2 mm cell at a time and is graded against damage in the 2018 scan, defined as a back-wall loss above 6 dB. Three coupons set the parameters. Six were tested once.</p>
+[[scans]]
+<figcaption>Figure 6. A 3.2 mm coupon struck at 12 J, with a misleading cue and 24 readings. Green is mapped damage, dots are probe positions and pink is the 2018 reference.</figcaption>
+<table><tr><th>IoU at 24 of 256 readings</th><th>Aligned cue</th><th>Hidden cue</th><th>Misleading cue</th><th>Average</th></tr>
+[[srows]]</table>
+<h2>What won</h2>
+<p>The planned main strategy, Trust, weighs the camera cue by how well it has predicted the readings so far. It beat a basic Gaussian-process Bayesian optimizer, the family of methods Fuentes et al. [6] applied to ultrasonic inspection, by [[tb]] IoU ([[tb0]] to [[tb1]]), and camera-led scanning by [[tc]] ([[tc0]] to [[tc1]]). It did not beat edge search ([[te]], [[te0]] to [[te1]]), a known boundary-finding rule [7] that ignores the camera. Edge search beat the regular grid by [[eg]] ([[eg0]] to [[eg1]]). The camera cue added nothing measurable here.</p>
+<h2>How to read this</h2>
+<p>The surface cue is simulated. Both scans can miss the same damage (full-map IoU [[ceil]]). Edge search was a secondary comparison. Its probe travels [[edgemm]] mm against [[gridmm]] mm for the grid. A version that counts travel gained [[tva]] but won on only [[tvw]] coupons and missed its locked rule. The full scan had set the echo gate. With the gate set from the healthy strip alone, edge search gains [[gatestrip]].</p>
+<footer>06 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Derived from Cranfield University data &nbsp; / &nbsp; CC BY 4.0</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; STIFFENED PANEL</header><h1>A harder structure</h1>
+<p>Cranfield University also scanned a curved, stiffened demonstrator panel with barely visible impact damage [10]. We applied the same strategies unchanged. The damage map was built on sites D1, D6 and D7, the protocol was locked, and the remaining sites were scored once.</p>
+<img src="[[panelfig]]" style="width:100%;display:block;margin:6px 0">
+<figcaption>Figure 7. Back-wall loss at four sites, brighter for more loss. Pink marks what the automatic rule called damage. D6/D7 and D12 look like compact impact damage. Regions at D8 and D11 end at stiffener edges.</figcaption>
+<table class=tight><tr><th>IoU at 24 of 256 readings</th><th>Mapped area</th><th>Regular grid</th><th>Edge search</th><th>Trust</th><th>Complete scan</th></tr>
+[[pnrows]]</table><style>.tight td,.tight th{padding-top:3px;padding-bottom:3px}</style>
+<h2>The coupon result did not hold up</h2>
+<p>Edge search beat the regular grid on [[pnwins]] of [[pnn]] sites, with an average gain of [[png]] ([[png0]] to [[png1]]). The rule set in advance required an interval above zero, so this counts as a failure to confirm. Every strategy scored far below its coupon result.</p>
+<h2>A likely reason</h2>
+<p>The back-wall reading had a fault beside stiffener flanges, described on the next page. Damage here was also smaller than on most coupons, and the smallest two sites are the two that edge search lost.</p>
+<p>Site D4 is graded against three later scans of the same place. The others are graded against their own complete scan, which is easier and not independent. Site D1 had no damage the rule could map.</p>
+<footer>07 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Derived from Cranfield University data &nbsp; / &nbsp; CC BY 4.0</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; STIFFENER EDGES</header><h1>Reading beside a stiffener</h1>
+<p>Beside a stiffener flange, no wall echo returns to a straight-down probe. The first reading then locked onto ringing from the front surface and compared noise with noise. The new reading looks for a wall only at depths where the skin or flange can end, follows slanted edges, and marks the remaining strips unreadable. Settings were chosen on sites D1, D6 and D7.</p>
+<img src="[[fixfig]]" style="width:100%;display:block;margin:6px 0">
+<figcaption>Figure 8. Before and after at three sites. Pink is mapped damage and blue is unreadable. The region at D3 lies wholly in an unreadable strip.</figcaption>
+<table class=tight><tr><th>Seeded damage, average IoU</th><th>First reading</th><th>New reading</th><th>Gain (95%)</th></tr>[[fxrows]]</table>
+<h2>Testing the fix</h2>
+<p>We added damage of known shape to the real scans of the eight test sites, under rules locked first. The gain at stiffener edges is modest but appears on all [[fxwins]] sites, with no loss elsewhere. Four separate scans of site D4 also agree better, at [[agnew]] IoU instead of [[agold]].</p>
+<h2>A second look at the scan paths</h2>
+<p>With the new reading, edge search beats the grid by [[fg]] ([[fg0]] to [[fg1]]), winning on [[fw]] of [[fsites]] sites. This is not a blind confirmation: the sites had been scored before, and the new reading also changes the reference. Site D3, which had counted against edge search, drops out. Keeping it at its old score gives [[d3]] ([[d30]] to [[d31]]).</p>
+<h2>What is still missing</h2>
+<p>Between 14% and 24% of each test scan is unreadable, and damage there stays hidden. The seeded damage is a simplified model written by the same author as the reading. An angled probe is the natural next step.</p>
+<footer>08 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Derived from Cranfield University data &nbsp; / &nbsp; CC BY 4.0</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; NEW MATERIAL</header><h1>Another laboratory, another material</h1>
+<p>Castro, Amaral and Castro [13] fired a 5 mm steel ball through glass-fiber panels at about 480 m/s. They traced the visible damage by hand on one panel for each of nine laminate designs. We kept every setting from the carbon coupons, fingerprinted the rules and program before opening any image or outline, and scored once.</p>
+<p><b>The outlines are real and the probe readings are simulated</b>, because no ultrasound of this damage was published. Each reading is a real echo value drawn from the carbon development coupons, from a cell in the same position relative to its damage. A map covers the 100 mm window of the test rig, placed 40 times per panel at random.</p>
+[[glassfig]]
+<figcaption>Figure 9. Left, edge search after 24 readings on its lowest, middle and highest scoring panels. Green is mapped damage and pink the traced outline. Right, average overlap per panel for the regular grid (open) and edge search (filled).</figcaption>
+<table class=tight><tr><th>Average IoU, nine panels</th><th>12 readings</th><th>24 readings</th><th>48 readings</th></tr>
+[[glrows]]</table>
+<h2>Confirmed, by a smaller margin</h2>
+<p>At 24 readings edge search led on [[glwins]] of 9 panels, by [[glgain]] on average ([[glgain0]] to [[glgain1]]). The locked rule asked for an interval above zero and at least 8 wins. The gain is less than half of the one on the carbon coupons. It vanished at 12 readings ([[glfew]]) and stayed at [[glbad]] when one reading in ten was replaced by a random value.</p>
+<h2>What it costs</h2>
+<p>Edge search moved the probe [[gltravel]] mm on average. The same 24 grid points walked back and forth take [[glwalk24]] mm. A 48-point grid takes [[glwalk48]] mm and scores [[gl48]], better than edge search with 24 readings. Edge search pays off when readings are slow, not when moving is.</p>
+<h2>How to read this</h2>
+<p>This tests where the search goes on unfamiliar shapes, not how a probe behaves on glass fiber. There is one traced panel per design, and a shot through the panel is far more severe than a dropped tool. Before the lock we had read the dataset’s description and file names, which give total crack areas for four designs.</p>
+<footer>00 &nbsp; / &nbsp; 00 &nbsp; &nbsp; • &nbsp; &nbsp; Derived from Castro, Amaral and Castro &nbsp; / &nbsp; CC BY 4.0</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; MEASURED DENTS</header><h1>What a dent says about hidden damage</h1>
+<p>The ultrasound study used a simulated surface cue. Here the surface measurement is real. Hasebe et al. [8] struck carbon-fiber coupons, measured each dent and found the internal damage area by ultrasound. We used the dent maps processed by Han et al. [9]. The models see the dent and the plate thickness, never the impact energy, and estimate the radius of a circle with the measured damage area.</p>
+<p>All choices were made on [[ddev]] coupons with 8 and 16 plies. The protocol was then locked, and [[dtest]] coupons with 24 plies were scored once.</p>
+[[dscatter]]
+<figcaption>Figure 10. Estimated against measured damage radius for the [[dtest]] test coupons, familiar-thickness case. The diagonal marks a perfect estimate. Axes run from 0 to 20 mm.</figcaption>
+<table><tr><th>Mean radius error, mm</th><th>No dent data</th><th>Dent depth</th><th>Dent shape</th><th>Shape − depth (95%)</th></tr>
+[[drows]]</table>
+<h2>When shape helps</h2>
+<p>With 24-ply plates of the other layup in training, the full dent shape cut the error by [[dcut]]% compared with depth alone. With no 24-ply plates in training it gave no gain. The development data had predicted both outcomes, and the protocol recorded that expectation. A measured surface can therefore say something useful about hidden damage, but in this test only at a plate thickness the model had already seen.</p>
+<h2>How far to scan</h2>
+<p>An upper radius designed to cover 90% of coupons covered [[dcov]] in the familiar case, with an average of [[dup]] mm against a true average of [[dtrue]] mm. It is cautious.</p>
+<h2>How to read this</h2>
+<p>The dataset gives an area for each coupon, not a damage outline, so this result cannot be fed into the scan-path experiment. Real delaminations are irregular and can be off-center. All coupons share one material and one laboratory. Intervals resample coupons within each layup and leave out variation between layups.</p>
+<footer>09 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Derived from Hasebe et al. and Han et al. &nbsp; / &nbsp; CC BY 4.0</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; X-RAY CHECK</header><h1>Does X-ray agree with ultrasound?</h1>
+<p>The ultrasound study treats a lost back-wall echo as damage. X-ray CT can test that idea, because it images the cracks directly. Ellison and Kim [11] scanned impacted 24-ply carbon-fiber panels both ways. We opened one, TC-24-31-1, struck at 19.5 J.</p>
+<img src="[[xrayfig]]" style="width:100%;display:block;margin:6px 0">
+<figcaption>Figure 11. The same damage in both scans. The undamaged cone under the impact point appears as the dark center in the X-ray. On the right, brighter means deeper.</figcaption>
+<h2>Lining up the scans</h2>
+<p>We chose the X-ray threshold before opening the ultrasound. Fiber direction at each depth reads 0/45/90/−45 in both scans, matching the documented layup, which leaves two positions half a turn apart. The depth of each delamination then picked one.</p>
+<h2>Result on one panel</h2>
+<p>The two outlines overlap by <b>[[xiou]] IoU</b>, with [[xct]] mm² of damage in the X-ray and [[xut]] mm² in the ultrasound. Looser and stricter X-ray thresholds give [[xl]] and [[xs]].</p>
+<h2>How to read this</h2>
+<p>The files we used do not document the X-ray scale, so we fitted it by maximizing this overlap ([[xsc]] mm per pixel). The matching size is therefore partly built in, while the matching shape is not. Assumed ply and glass-cloth dimensions suggest a smaller scale, near 0.014 mm, where the overlap would be [[x14]]. This disagreement is unresolved.</p>
+<p>No scan strategy was run on this panel. The X-ray test of the strategies uses five other panels that we have not opened, at six X-ray scales, under dated rules. A rehearsal of its program on this panel found the same orientation as our hand analysis and overlaps up to [[rehearsed]] IoU. Another orientation came close, so alignment remains a risk.</p>
+<footer>10 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Derived from Ellison and Kim, UC San Diego &nbsp; / &nbsp; CC BY 4.0</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; WELD X-RAYS</header><h1>Does the surface network read X-rays?</h1>
+<p>RIAWELC [14] holds X-ray images of welds, sorted into one clean class and three defect classes. We gave its [[wn]] test images to the frozen U-Net, which had only ever trained on photographs of factory surfaces. The image score, the mean of the highest 1% of pixel outputs, and a target of 0.70 for the area under the ROC curve (AUC) were written down first. The labels were joined after the predictions had been saved.</p>
+[[weldfig]]
+<figcaption>Figure 12. How well four scores rank defective above clean images. The dashed line is the target set before scoring. An AUC of 0.5 is a coin toss.</figcaption>
+<h2>It passed, but plain contrast did better</h2>
+<p>The U-Net reached an AUC of [[wauc]], above its target. We then tried three measures that need no training. <b>The contrast of the image, the standard deviation of its gray values, reached [[wcontrast]].</b> A network that is beaten by a single number has not shown that it understands welds. The simple measures were tried after the labels were known, so they are a reality check and not a second test.</p>
+<table><tr><th>Defect class</th><th>Images</th><th>U-Net AUC against 600 clean images</th></tr>
+[[wrows]]</table>
+<h2>As an alarm it misses most defects</h2>
+<p>At the cutoff carried over from the factory photographs, the network marks at least one pixel on [[wtp]] of [[wpos]] defective images and on [[wfp]] of [[wneg]] clean ones. Ranking and alarms are different jobs. A high AUC says nothing about where a cutoff from another domain will land.</p>
+<h2>How to read this</h2>
+<p>The images come from only [[wfilms]] films. Resampling whole films puts the lead of contrast over the network between [[wlead0]] and [[wlead1]]. Shared exposure settings could explain some of the separation. The labels describe whole images, so mask accuracy cannot be tested. No labels were used to choose anything, but the blinding was done by the same person in one workspace. The lesson is general: compare a transferred network with the simplest possible score before crediting it.</p>
+<footer>00 &nbsp; / &nbsp; 00 &nbsp; &nbsp; • &nbsp; &nbsp; Scores derived from RIAWELC, Totino, Spagnolo and Perri</footer></section>
+<section><header>ARGUS &nbsp; / &nbsp; LIMITS AND NEXT EXPERIMENT</header><h1>What this does not show</h1>
+<h2>Transfer to another material</h2>
+<p>The road experiment used all 118 labeled CrackForest photographs [3], rotated 90 degrees and resized to the industrial input shape. Class 2 marked cracks. The selected U-Net found [[ctp]] of [[call]] annotated pixels. Many things change at once, so their effects cannot be separated.</p>
+<h2>Limits</h2>
+<p>The original test set was used earlier in the project and informed the decision to study dim lighting. The lighting result is therefore a targeted follow-up on familiar test parts, not independent confirmation. Ten test parts contain ten defective views. The perturbations are digital approximations of real cameras. The aircraft map, simulated scans and pitch-catch recordings in the app are separate demonstrations and contribute nothing to these scores.</p>
+<h2>Next experiment</h2>
+<p>A blind evaluation should use untouched specimens, independent reference masks and repeated photographs at controlled lighting. Dent maps registered to ultrasound grids of the same coupons, with X-ray CT as the reference, would show whether a real surface cue improves the scan path. An X-ray test of the scan paths is locked in protocols/XRAY_AMENDMENT.md and has not been run.</p>
+<h2>Reproducing the numbers</h2>
+<p>Programs are in src, locked rules in protocols, and every table here is filled from saved results. <b>pytest</b> recomputes a sample of them.</p>
+<h2>References and data</h2><ol>
+<li>Tabernik et al. <a href="https://doi.org/10.1007/s10845-019-01476-x">Segmentation-Based Deep-Learning Approach for Surface-Defect Detection</a>. <a href="https://www2.vicos.si/resources/kolektorsdd/">KolektorSDD</a>. Adapted images under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</li>
+<li>Ronneberger, Fischer and Brox (2015). <a href="https://arxiv.org/abs/1505.04597">U-Net: Convolutional Networks for Biomedical Image Segmentation</a>.</li>
+<li>Shi et al. (2016). Automatic Road Crack Detection Using Random Structured Forests. <a href="https://github.com/cuilimeng/CrackForest-dataset">CrackForest</a>, noncommercial research only. External photographs excluded from distribution.</li>
+<li>Božič, Tabernik and Skočaj (2021). <a href="https://doi.org/10.1016/j.compind.2021.103459">Mixed supervision for surface-defect detection: from weakly to fully supervised learning</a>. <a href="https://www.vicos.si/resources/kolektorsdd2/">KolektorSDD2</a>, CC BY-NC-SA 4.0.</li>
+<li>Cranfield University, CompInnova project. <a href="https://doi.org/10.5281/zenodo.4405277">Dataset of the WP2 Cranfield</a>. CC BY 4.0.</li>
+<li>Fuentes et al. (2020). <a href="https://strathprints.strath.ac.uk/id/eprint/72351">Autonomous ultrasonic inspection using Bayesian optimisation and robust outlier analysis</a>.</li>
+<li>Bryan et al. (2005). Active learning for identifying function threshold boundaries. NeurIPS 18.</li>
+<li>Hasebe, Higuchi, Yokozeki and Takeda (2022). <a href="https://doi.org/10.1016/j.dib.2022.108462">Dataset for surface and internal damage after impact on CFRP laminates</a>. CC BY 4.0.</li>
+<li>Han, Cuong and Thai (2026). <a href="https://doi.org/10.5281/zenodo.24362987">Data and code for: Conservative screening of impacted composite laminates from dent measurements</a>. CC BY 4.0.</li>
+<li>Cranfield University, CompInnova project. <a href="https://doi.org/10.5281/zenodo.4405106">Dataset of the WP7 Cranfield</a>. CC BY 4.0.</li>
+<li>Ellison and Kim (2020), UC San Diego. <a href="https://doi.org/10.6075/J01C1V8V">Flat Panel Impact and Residual Strength Testing</a>. CC BY 4.0.</li>
+<li>He, Zhang, Ren and Sun (2016). Deep Residual Learning for Image Recognition. CVPR.</li>
+<li>Castro, Amaral and Castro (2026). <a href="https://doi.org/10.5281/zenodo.24338325">Dataset for bio-inspired helicoidal and ply-blocked glass fibre/epoxy laminates under ballistic impact</a>. CC BY 4.0.</li>
+<li>Totino, Spagnolo and Perri (2022). <a href="https://github.com/stefyste/RIAWELC">RIAWELC: A Novel Dataset of Radiographic Images for Automatic Weld Defects Classification</a>. ICMECE.</li></ol>
+<footer>11 &nbsp; / &nbsp; 11 &nbsp; &nbsp; • &nbsp; &nbsp; Experimental study &nbsp; / &nbsp; No aircraft maintenance decisions</footer></section>

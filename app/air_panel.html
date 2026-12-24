@@ -1,0 +1,64 @@
+<section id="air" hidden>
+  <div id="stage">
+    <canvas id="plane" tabindex="0" role="img"
+      aria-label="Hologram of an aircraft. Drag to turn it, scroll or pinch to dive. Arrow keys turn it, plus and minus dive, number keys 1 to 6 pick a region."></canvas>
+    <div id="pins" hidden></div>
+    <div id="intro">
+      <h1>Where is the damage, and when is the answer wrong?</h1>
+      <p>
+        A dropped tool can crack a composite wing inside and leave almost no mark. ARGUS tests ways
+        to find that damage with few readings, and shows every test that failed.
+      </p>
+      <div class="row">
+        <button class="primary" id="diveIn">Dive to the damage</button>
+        <button id="toResults">See what failed</button>
+      </div>
+    </div>
+    <div id="caption" aria-live="polite">
+      <h2 id="captionTitle"></h2>
+      <p id="captionText"></p>
+      <button id="captionMore" hidden>Open the full replay</button>
+    </div>
+    <div id="diver">
+      <input type="range" id="depth" min="0" max="100" value="0" step="0.5"
+        aria-label="Dive from the aircraft to the scan">
+      <div id="stops">
+        <button data-depth="0">Aircraft</button>
+        <button data-depth="33">Skin</button>
+        <button data-depth="66">Plies</button>
+        <button data-depth="100">Real scan</button>
+      </div>
+    </div>
+  </div>
+
+  <aside id="instrument">
+    <h2 id="zone"></h2>
+    <div id="regions" role="group" aria-label="Aircraft region"></div>
+    <div class="sample">
+      <canvas id="preview" width="160" height="400" role="img"
+        aria-label="Factory photograph with the pixels the network marks as a defect"></canvas>
+      <div>
+        <p id="linked"></p>
+        <button id="maskToggle" aria-pressed="true">Show marks</button>
+        <button id="inspect">Open photo</button>
+      </div>
+    </div>
+    <h3>View</h3>
+    <div id="looks" role="group" aria-label="View">
+      <button id="viewFront">Front</button>
+      <button id="viewTop">Top</button>
+      <button id="viewSide">Side</button>
+      <button id="turn" aria-pressed="false">Turn</button>
+      <button id="cutaway" aria-pressed="false">Ribs</button>
+      <button id="wires" aria-pressed="false">Wires</button>
+      <button id="explode" aria-pressed="false">Explode</button>
+      <button id="isolate" aria-pressed="false">Isolate</button>
+      <button id="fullscreen" aria-pressed="false">Enlarge</button>
+      <button id="resetView">Reset</button>
+    </div>
+    <p class="fine">
+      The aircraft, its ribs and the ply stack are drawings. The linked photos show factory parts,
+      not this aircraft. The scan at the end of the dive is a real lab coupon.
+    </p>
+  </aside>
+</section>

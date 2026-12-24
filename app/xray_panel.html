@@ -1,0 +1,67 @@
+<section id="xlab" hidden>
+  <div class="tag">External test on 2,443 weld X-rays, with the frozen surface network</div>
+  <h1>It ranks weld X-rays. So does plain contrast.</h1>
+  <p>
+    The U-Net only ever trained on factory surface photographs. It scored these X-rays before their
+    labels were joined, and passed the target set beforehand. Then I checked three simple image
+    measures. One of them beat it.
+  </p>
+  <div class="grid">
+    <article>
+      <small>U-Net, area under the ROC curve</small>
+      <output id="xrAuc"></output>
+      <p>Target fixed before scoring: 0.70</p>
+    </article>
+    <article>
+      <small>Contrast of the image, no AI</small>
+      <output id="xrContrast"></output>
+      <p id="xrOthers"></p>
+    </article>
+    <article>
+      <small>Defects flagged at the saved cutoff</small>
+      <output id="xrRecall"></output>
+      <p id="xrMiss"></p>
+    </article>
+  </div>
+  <article class="wide">
+    <h2>How many images can you review?</h2>
+    <p>
+      Choose the share of images to open, highest U-Net score first. The dashed line shows a random
+      order. This view was added after the labels were known.
+    </p>
+    <div class="row">
+      <button id="xr10">10%</button>
+      <button id="xr25">25%</button>
+      <button id="xr50">50%</button>
+      <button id="xrAll">All images</button>
+      <input type="range" min="1" max="100" value="25" id="xrBudget" aria-label="Share of images to open">
+      <b id="xrVal"></b>
+    </div>
+    <canvas id="xrChart" width="1080" height="310" role="img"
+      aria-label="Share of defects found against share of images opened, compared with random order"></canvas>
+  </article>
+  <p id="xrStats" aria-live="polite" style="margin-top: 12px"></p>
+  <article class="results">
+    <h2>How to read this result</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Defect folder</th>
+          <th>Images</th>
+          <th>AUC against 600 clean images</th>
+        </tr>
+      </thead>
+      <tbody id="xrTable"></tbody>
+    </table>
+    <p>
+      The score averages the highest 1% of pixel scores, a rule fixed before scoring. The simple
+      measures were tried after the labels were known, so treat them as a reality check.
+    </p>
+    <p id="xrLead"></p>
+    <p>
+      Labels describe whole images. They cannot test mask accuracy, and they say nothing about the
+      ultrasound routes. No original X-ray is included here.
+      <a href="https://github.com/stefyste/RIAWELC">RIAWELC, Totino, Spagnolo and Perri</a>
+    </p>
+  </article>
+</section>

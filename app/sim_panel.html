@@ -1,0 +1,87 @@
+<section id="sim" hidden>
+  <div class="tag">A simulated 16 × 16 panel</div>
+  <h1>Where would you scan next?</h1>
+  <p>
+    Use 24 ultrasonic readings to locate a hidden defect. The simulated camera can be wrong. Try your
+    own route, then compare strategies.
+  </p>
+  <div class="row">
+    <label for="mode">Surface cue</label>
+    <select id="mode">
+      <option>Misleading</option>
+      <option>Aligned</option>
+      <option>Hidden</option>
+      <option>Clean</option>
+    </select>
+    <select id="sample" aria-label="Specimen"></select>
+    <select id="policy" aria-label="Strategy">
+      <option>Adaptive</option>
+      <option>Coverage</option>
+      <option>Camera</option>
+      <option>Manual</option>
+    </select>
+    <button id="reset">Reset</button>
+  </div>
+
+  <div class="grid">
+    <article>
+      <h3>Surface cue &amp; probe path</h3>
+      <canvas id="map" width="512" height="512" role="img"
+        aria-label="Surface cue with the probe path. Click a cell to read it."></canvas>
+      <small>Amber: stronger cue. White: probe</small>
+      <p id="detail">Click any cell to take over the scan.</p>
+    </article>
+    <article>
+      <h3>Predicted defect map</h3>
+      <canvas id="heat" width="512" height="512" role="img"
+        aria-label="Predicted defect score of each cell"></canvas>
+      <small>Mint: higher score. Pink: truth</small>
+      <p>
+        <label><input type="checkbox" id="reveal"> Reveal reference mask</label>
+      </p>
+      <label><input type="checkbox" id="relief"> 3D score view</label>
+      <input type="range" id="angle" min="0" max="360" value="32" aria-label="Rotate score view"
+        hidden>
+    </article>
+    <aside>
+      <article>
+        <small>Probe budget</small>
+        <output id="count"></output>
+        <input type="range" min="0" max="48" id="budget" aria-label="Readings">
+        <div class="row">
+          <button class="primary" id="play">Play</button>
+          <button id="step">+1</button>
+          <button id="target">24 scans</button>
+        </div>
+        <p id="why"></p>
+        <small>Mask overlap · IoU</small>
+        <output id="iou"></output>
+        <small>Flagged cells / 256</small>
+        <output id="flags"></output>
+        <button id="save">Export readings ↓</button>
+      </article>
+    </aside>
+  </div>
+
+  <article class="results">
+    <div class="tag">Benchmark with 24 probes per panel</div>
+    <h2>When does the camera help?</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Cue</th>
+          <th>Adaptive</th>
+          <th>Coverage</th>
+          <th>Camera</th>
+          <th>Adaptive − coverage · 95% CI</th>
+        </tr>
+      </thead>
+      <tbody id="metrics"></tbody>
+    </table>
+    <p>
+      First three rows show average mask overlap, higher is better. Clean shows the fraction of panels
+      with any false alarm, lower is better. Each row uses 120 simulated panels with matched seeds
+      across conditions. Intervals use paired bootstrap resampling.
+    </p>
+  </article>
+</section>

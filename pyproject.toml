@@ -1,0 +1,19 @@
+[tool.black]
+# This protocol-locked scoring script must stay byte-identical.
+extend-exclude = "src/radiograph[.]py"
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+extend-exclude = ["protocols/locked", "src/xray_prep"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+# E501: long captions. E731, E741: short math names such as l and O. E402: seed.py silences a warning first.
+ignore = ["E402", "E501", "E731", "E741"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]

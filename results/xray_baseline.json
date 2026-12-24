@@ -1,0 +1,8 @@
+{
+ "n": 2443,
+ "model": 0.8242964369687105,
+ "contrast": 0.9250207994212334,
+ "brightness": 0.5483613673358655,
+ "detail": 0.8609092964369687,
+ "note": "Tried after the labels were known. An AUC under 0.5 means the measure points the other way."
+}

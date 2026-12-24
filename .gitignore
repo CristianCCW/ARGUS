@@ -1,0 +1,14 @@
+__pycache__/
+*.joblib
+runs/
+runs2/
+runs3/
+cache/
+work/
+*.zip
+verify.html
+sim.html
+qa.html
+jet.html
+live.cjs
+compare.bin

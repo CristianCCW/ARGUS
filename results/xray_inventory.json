@@ -1,0 +1,94 @@
+{
+ "bb6046219p_4_1.tar": {
+  "panel": "TC-24-31-1",
+  "bytes": 197898240,
+  "series": {},
+  "other": [
+   [
+    "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-31-1/UT/TC-24-31-1.mat",
+    197167760
+   ],
+   [
+    "AScan",
+    [
+     2048,
+     65621
+    ],
+    null
+   ],
+   [
+    "HeightPoints",
+    [
+     1,
+     1
+    ],
+    [
+     211.0
+    ]
+   ],
+   [
+    "PixResolution",
+    [
+     1,
+     1
+    ],
+    [
+     0.02
+    ]
+   ],
+   [
+    "SampleRate",
+    [
+     1,
+     1
+    ],
+    [
+     180000000.0
+    ]
+   ],
+   [
+    "VoltConversion",
+    [
+     1,
+     1
+    ],
+    [
+     0.000244140625
+    ]
+   ],
+   [
+    "WidthPoints",
+    [
+     1,
+     1
+    ],
+    [
+     311.0
+    ]
+   ]
+  ]
+ },
+ "bb6046219p_5_1.tar": {
+  "panel": "TC-24-31-1",
+  "bytes": 1674209280,
+  "series": {
+   "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-31-1/CT/TIF Stacks/Reslice of TC-24-31-": {
+    "count": 374,
+    "first": 1000,
+    "last": 1373,
+    "size": [
+     2334,
+     1917
+    ],
+    "mode": "L",
+    "tags": {
+     "282": "119.999991",
+     "283": "119.999992",
+     "296": "2",
+     "270": "ImageJ=1.50i\nunit=inch\n"
+    }
+   }
+  },
+  "other": []
+ }
+}

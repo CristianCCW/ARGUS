@@ -1,0 +1,68 @@
+<section id="dentLab" hidden>
+  <div class="tag">Measured dents on 113 carbon-fiber coupons held back for testing</div>
+  <h1>How far does the damage go?</h1>
+  <p>
+    A small dent can hide much wider damage inside. The model sees only the measured dent and the
+    plate thickness, then estimates the size of the hidden damage found by ultrasound.
+  </p>
+  <div class="row">
+    <label for="dnCoupon">Coupon</label>
+    <select id="dnCoupon"></select>
+    <label for="dnModel">Model</label>
+    <select id="dnModel">
+      <option value="Shape">Full dent shape</option>
+      <option value="Depth">Dent depth only</option>
+    </select>
+  </div>
+
+  <div class="grid">
+    <article>
+      <h3>Dent map · 40 × 40 mm</h3>
+      <canvas id="dnMap" width="425" height="425" role="img"
+        aria-label="Measured dent with circles for the measured damage, the estimate and the suggested scan limit"></canvas>
+      <small>Bright · deeper</small>
+      <p>
+        <span style="color: #ff7aa2">Pink</span> · measured hidden damage &nbsp;
+        <b>Mint</b> · estimate &nbsp;
+        <span style="color: #fff">White dashes</span> · suggested scan limit
+      </p>
+    </article>
+    <article>
+      <small>Estimated radius</small>
+      <output id="dnPred"></output>
+      <small>Measured radius</small>
+      <output id="dnTrue"></output>
+      <small>Suggested scan radius</small>
+      <output id="dnUp"></output>
+      <p id="dnNote"></p>
+      <p>
+        The dataset gives damage area, not its outline. Circles show that area drawn at the center of
+        the map, not at the dent. Real damage is irregular and can be off-center.
+      </p>
+    </article>
+  </div>
+
+  <article class="results">
+    <div class="tag">24-ply test coupons, scored once</div>
+    <h2>Dent shape helps, until the plate thickness is new</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Average radius error</th>
+          <th>No dent information</th>
+          <th>Dent depth</th>
+          <th>Full dent shape</th>
+          <th>Shape − depth · 95% CI</th>
+        </tr>
+      </thead>
+      <tbody id="dnRows"></tbody>
+    </table>
+    <p id="dnText"></p>
+    <small>
+      Measurements: Hasebe et al., <a href="https://doi.org/10.17632/cgtnjyggtm.1">Mendeley Data</a>
+      · processed maps: Han, Cuong and Thai,
+      <a href="https://doi.org/10.5281/zenodo.24362987">10.5281/zenodo.24362987</a> ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </small>
+  </article>
+</section>

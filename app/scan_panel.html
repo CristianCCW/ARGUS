@@ -1,0 +1,267 @@
+<section id="scanLab" hidden>
+  <div class="tag">Measured ultrasound of carbon-fiber coupons hit at 2.5 to 20 J</div>
+  <h1>Where should the probe go next?</h1>
+  <p>
+    Real impact damage, one reading at a time. Strategies read a 2020 scan and are graded against a
+    separate 2018 scan of the same coupon. The surface cue is simulated. The replay picks cells from
+    a complete, calibrated scan, so it shows where a probe would go and not how it would behave.
+  </p>
+  <div class="row">
+    <label for="usCoupon">Coupon</label>
+    <select id="usCoupon"></select>
+    <label for="usCue">Cue</label>
+    <select id="usCue">
+      <option>Misleading</option>
+      <option>Aligned</option>
+      <option>Hidden</option>
+    </select>
+    <label for="usKind">Strategy</label>
+    <select id="usKind"></select>
+  </div>
+
+  <div class="grid">
+    <article>
+      <h3>Simulated surface cue</h3>
+      <canvas id="usCueMap" width="320" height="320" role="img"
+        aria-label="Simulated surface cue on the coupon"></canvas>
+      <small>Amber · stronger cue</small>
+    </article>
+    <article>
+      <h3>Readings and damage map</h3>
+      <canvas id="usMap" width="320" height="320" role="img"
+        aria-label="Probe positions and the damage map they give"></canvas>
+      <small>Mint · mapped damage<br>Dots · probes, white if damaged</small>
+    </article>
+    <article>
+      <h3>2018 reference</h3>
+      <canvas id="usRef" width="320" height="320" role="img"
+        aria-label="Damage in the 2018 reference scan"></canvas>
+      <small>Pink · damage in the other scan</small>
+    </article>
+    <article>
+      <small>Probe budget</small>
+      <output id="usCount"></output>
+      <input type="range" min="0" max="48" value="24" id="usBudget"
+        aria-label="Ultrasound readings">
+      <div class="row">
+        <button class="primary" id="usPlay">Play</button>
+        <button id="usStep">+1</button>
+      </div>
+      <p id="usNote"></p>
+      <small>Travel on displayed grid</small>
+      <output id="travel"></output>
+      <p id="layoutNote"></p>
+      <small>Mask overlap · IoU</small>
+      <output id="usIou"></output>
+    </article>
+  </div>
+
+  <article class="results">
+    <div class="tag">Six test coupons, 24 of 256 positions, scored once</div>
+    <h2>Following the damage edge worked best</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Strategy</th>
+          <th>Aligned cue</th>
+          <th>Hidden cue</th>
+          <th>Misleading cue</th>
+          <th>Average IoU</th>
+          <th>Damage found</th>
+        </tr>
+      </thead>
+      <tbody id="usRows"></tbody>
+    </table>
+    <p id="usText"></p>
+    <small>
+      Cranfield University, CompInnova ·
+      <a href="https://doi.org/10.5281/zenodo.4405277">10.5281/zenodo.4405277</a> · back-wall loss
+      maps derived from the waveforms ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </small>
+  </article>
+
+  <article class="results" id="glassLab">
+    <div class="tag">Nine glass-fiber panels from another laboratory, rules locked first, scored once</div>
+    <h2>It worked on a new material, by a smaller margin</h2>
+    <p>
+      A 5 mm steel ball went through each panel at about 480 m/s. The authors traced the damage on
+      photographs. <b>The outlines are real and the probe readings are simulated</b>, because no
+      ultrasound of this damage was published. The settings come unchanged from the carbon coupons.
+    </p>
+    <div class="row" id="laminates" role="group" aria-label="Laminate design"></div>
+    <div class="glass">
+      <div>
+        <h3>Regular grid <output id="glassGridIou"></output></h3>
+        <canvas id="glassGrid" width="640" height="640" role="img"
+          aria-label="Damage map from a regular grid on the chosen panel"></canvas>
+      </div>
+      <div>
+        <h3>Edge search <output id="glassEdgeIou"></output></h3>
+        <canvas id="glassEdge" width="640" height="640" role="img"
+          aria-label="Damage map from edge search on the chosen panel"></canvas>
+      </div>
+      <div class="wide">
+        <h3>Average overlap of each panel</h3>
+        <svg id="glassPlot" viewBox="0 0 440 372" width="100%" role="group"
+          aria-label="Average overlap of grid and edge search on nine panels"></svg>
+      </div>
+    </div>
+    <div class="row">
+      <button id="glassPlay">Play</button>
+      <label for="glassBudget" id="glassCount"></label>
+      <input type="range" id="glassBudget" min="0" max="48" value="24" style="flex: 1 1 200px">
+    </div>
+    <p class="legend" style="margin-top: 12px">
+      <span><i style="background: #2fae9b"></i>mapped damage</span>
+      <span><i style="border: 2px solid #ff7aa2"></i>outline traced by the authors</span>
+      <span><i class="dot" style="background: #fff"></i>reading on damage</span>
+      <span><i class="dot" style="border: 2px solid #fff"></i>reading on sound material</span>
+    </p>
+    <p id="glassText"></p>
+    <p id="glassLimits"></p>
+    <small>
+      Castro, Amaral and Castro ·
+      <a href="https://doi.org/10.5281/zenodo.24338325">10.5281/zenodo.24338325</a> · traced
+      outlines, moved into scan windows ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </small>
+  </article>
+
+  <article class="results" id="audit">
+    <div class="tag">The six carbon coupons again, from saved results</div>
+    <h2>Does one coupon explain the lead?</h2>
+    <p>
+      Compare edge search with another strategy at the same number of readings. The last column
+      shows the average difference when that coupon is left out.
+    </p>
+    <div class="row">
+      <label for="baseAudit">Compare with</label>
+      <select id="baseAudit">
+        <option>Grid</option>
+        <option>Trust</option>
+        <option>Bayesian</option>
+        <option>Coverage</option>
+        <option>Camera</option>
+        <option>Original</option>
+      </select>
+      <label for="sizeAudit">Readings</label>
+      <select id="sizeAudit">
+        <option>12</option>
+        <option selected>24</option>
+        <option>48</option>
+      </select>
+      <label for="modeAudit">Simulated cue</label>
+      <select id="modeAudit">
+        <option>All</option>
+        <option>Aligned</option>
+        <option>Hidden</option>
+        <option>Misleading</option>
+      </select>
+      <button id="auditDownload">Save as CSV</button>
+    </div>
+    <p id="auditSummary" aria-live="polite"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Coupon</th>
+          <th>Edge search</th>
+          <th id="compAudit">Grid</th>
+          <th>Difference</th>
+          <th>Average without it</th>
+        </tr>
+      </thead>
+      <tbody id="auditTable"></tbody>
+    </table>
+    <p id="auditNote"></p>
+
+    <h3>What the better map costs</h3>
+    <div class="cost">
+      <div><small>Grid, back and forth</small><output id="costGrid"></output></div>
+      <div><small>Edge search</small><output id="costEdge"></output></div>
+      <div><small>ARGUS Trust</small><output id="costTrust"></output></div>
+    </div>
+    <p>
+      Average probe travel for 24 readings, as straight lines between cells. If moving is slow and
+      reading is quick, the grid can win. Suppose the probe moves at 50 mm/s and must stop when a
+      24-point grid would finish:
+    </p>
+    <div class="row">
+      <label for="delayTest">Time per reading</label>
+      <select id="delayTest"></select>
+    </div>
+    <p id="timeTest" aria-live="polite"></p>
+    <h3>A search that counts its own travel</h3>
+    <p id="awareText"></p>
+    <details>
+      <summary>All ten budgets</summary>
+      <table>
+        <thead>
+          <tr>
+            <th>Cost of one reading</th>
+            <th>Budget</th>
+            <th>Travel-aware search</th>
+            <th>Best grid</th>
+            <th>Difference</th>
+            <th>Coupons won</th>
+          </tr>
+        </thead>
+        <tbody id="awareTable"></tbody>
+      </table>
+      <p>
+        Budget is readings times cost, plus distance moved. Only the first row had a pass rule. The
+        others share the same six coupons and cannot replace it.
+      </p>
+    </details>
+    <p>
+      This is a calculation on coupons that were already scored. It leaves out acceleration, probe
+      contact and computing time. Both scans use ultrasound and can miss the same damage.
+    </p>
+  </article>
+
+  <article class="results">
+    <div class="tag">Stiffened demonstrator panel, 8 impact sites, scored once</div>
+    <h2>It did not hold up on a harder structure</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Site</th>
+          <th>Mapped area</th>
+          <th>Regular grid</th>
+          <th>Edge search</th>
+          <th>ARGUS Trust</th>
+          <th>Complete scan</th>
+        </tr>
+      </thead>
+      <tbody id="pnRows"></tbody>
+    </table>
+    <p id="pnText"></p>
+    <small>
+      Cranfield University, CompInnova ·
+      <a href="https://doi.org/10.5281/zenodo.4405106">10.5281/zenodo.4405106</a> ·
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+    </small>
+  </article>
+
+  <article class="results">
+    <div class="tag">Second look with a fixed echo reading. Not a blind test</div>
+    <h2>What went wrong beside the stiffeners</h2>
+    <p>
+      Beside a flange, no wall echo comes back. The first reading locked onto ringing from the front
+      surface and compared noise with noise. The new one marks those strips unreadable, shown in
+      blue.
+    </p>
+    <img src="[[fixmap]]" alt="Damage maps of three sites before and after the fix">
+    <table>
+      <thead>
+        <tr>
+          <th>Seeded damage</th>
+          <th>First reading</th>
+          <th>New reading</th>
+        </tr>
+      </thead>
+      <tbody id="fxRows"></tbody>
+    </table>
+    <p id="fxText"></p>
+  </article>
+</section>
