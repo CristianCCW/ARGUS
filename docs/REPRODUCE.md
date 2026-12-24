@@ -86,7 +86,7 @@ Each study downloads one archive. The programs marked "once" refuse to run while
     python src/weld.py predict path/to/testing riawelc_manifest.csv
     python src/weld.py
 
-**Blind X-ray test, still to run.** The rules are [XRAY_TEST.md](../protocols/XRAY_TEST.md) with [XRAY_AMENDMENT.md](../protocols/XRAY_AMENDMENT.md). Do not open, unzip or look at the files of the five test panels. From each UC San Diego page, download only the ultrasonic archive and the X-ray image stack, and keep them all in one folder as `.tar` files.
+**Blind X-ray test on hold.** Read the [scan timing issue](../protocols/XRAY_REHEARSAL.md#why-the-five-panel-run-is-on-hold) before collecting files. The listed TIFF archives alone do not establish compatible acquisition times. The rules are [XRAY_TEST.md](../protocols/XRAY_TEST.md) with [XRAY_AMENDMENT.md](../protocols/XRAY_AMENDMENT.md). Do not open, unzip or look at the files of the five test panels. From each UC San Diego page, download only the ultrasonic archive and the X-ray image stack, and keep them all in one folder as `.tar` files.
 
 | Panel | Ultrasonic | X-ray image stack |
 |---|---|---|

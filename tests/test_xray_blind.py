@@ -133,3 +133,11 @@ def test_duplicate_archive(tmp_path):
         (tmp_path / f"bb02099887_4_1{suffix}.tar").touch()
     with pytest.raises(RuntimeError, match="duplicate"):
         X.archives(tmp_path, X.TEST[0])
+
+
+@pytest.mark.parametrize("label", ["Fstack", "r1stack", "Post-Compression", "unmarked"])
+def test_stage_must_be_identifiable_on_multistage_panels(tmp_path, label):
+    path = tmp_path / "bb5227101n_4_1.tar"
+    archive(path, {f"CT/{label}/s": (16, 16)})
+    with pytest.raises(RuntimeError, match="pre-compression"):
+        X.pick_stack(path)

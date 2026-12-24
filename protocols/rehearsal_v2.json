@@ -1,0 +1,54 @@
+{
+ "program": "173d3062459ef2dbad551d845bc667f829f94dc2fb35389b3e7971b5b475f081",
+ "info": {
+  "files": {
+   "ut": [
+    "bb6046219p_4_1.tar",
+    197898240
+   ],
+   "ct": [
+    "bb6046219p_5_1.tar",
+    1674209280
+   ]
+  },
+  "ct": {
+   "stack": "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-31-1/CT/TIF Stacks/Reslice of TC-24-31-",
+   "slices": 374,
+   "contrast": 74.665625,
+   "height": 334.8825728480887,
+   "mm": 0.013652546805037764,
+   "share": 0.48520464478088277
+  },
+  "ut": {
+   "positions": [
+    140,
+    190
+   ],
+   "delay": 598,
+   "frame_kept": 0.9579102178023671,
+   "frame_loss_99": 0.23104774951934814
+  },
+  "fit": {
+   "turn": 270,
+   "mirror": 1,
+   "overlap": 0.7807999770675882,
+   "next_best": 0.7720420666832526,
+   "by_scale": [
+    0.6641301802856475,
+    0.690034888791975,
+    0.7406667367756862,
+    0.8061309897468094,
+    0.8775680467202002,
+    0.9062690200852107
+   ]
+  }
+ },
+ "cell": 1.25,
+ "checks": {
+  "known_scale_in_range": true,
+  "damaged_share_close": true,
+  "outlines_overlap": true,
+  "window_fits": true,
+  "undamaged_frame_quiet": true
+ }
+}

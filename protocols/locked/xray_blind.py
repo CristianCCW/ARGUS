@@ -98,18 +98,24 @@ def picture_size(path, member):
         return im.size, im.mode, tags
 
 
-def pick_stack(path, before=("pre", "initial", "before")):
+def pick_stack(path):
     """Slices parallel to the panel face, from the scan made before compression loading."""
     groups = stacks(path)
     size = {k: picture_size(path, next(iter(v.values())))[0] for k, v in groups.items()}
+    require(size, f"No CT series in {path}")
     largest = max(w * h for w, h in size.values())
     flat = [k for k, (w, h) in size.items() if w * h > 0.8 * largest]
-    if len(flat) > 1:
-        early = [k for k in flat if any(b in k.lower() for b in before)]
-        flat = early or [k for k in flat if not re.search(r"run|post|comp|fail", k, re.I)]
-    chosen = json.loads(Path("results/xray_stacks.json").read_text()) if len(flat) != 1 else {}
-    name = chosen.get(Path(path).name) or (flat[0] if len(flat) == 1 else None)
-    require(name in flat, f"Ambiguous CT series in {path}")
+    # "compression" itself contains "pre". Require a separate timing prefix.
+    late = r"post|fail|run[ _-]*\d|(?:r\d+|f)stack(?:/|$)"
+    early = r"(?:^|[^a-z])(?:pre(?:compression)?|initial|before)(?:[^a-z]|$)"
+    candidates = [k for k in flat if not re.search(late, k, re.I)]
+    marked = [k for k in candidates if re.search(early, k, re.I)]
+    if marked:
+        candidates = marked
+    elif Path(path).name.startswith(("bb5227101n", "bb6216868t")):
+        raise RuntimeError(f"No verified pre-compression CT series in {path}")
+    require(len(candidates) == 1, f"Ambiguous CT series in {path}")
+    name = candidates[0]
     return groups[name], name
 
 

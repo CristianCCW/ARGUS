@@ -77,7 +77,7 @@ pytest
 
 ARGUS has never inspected an aircraft and must not be used for maintenance decisions. The camera cue in the coupon study and all probe readings in the glass-fiber study are simulated. The coupon study replays an already calibrated scan, so it shows where a probe would go and not how it would behave. Six coupons and nine panels are small samples. Edge search is a known method, applied here and not invented here. On the stiffened panel each reading was scaled with data from the complete scan. [What a skeptical reviewer would ask](docs/RESULTS.md#what-a-skeptical-reviewer-would-ask) has the numbers. The aircraft, its ribs and its plies are drawings.
 
-One comparison is still open: judging the scan strategies by X-ray CT. The [rules](protocols/XRAY_AMENDMENT.md) are locked, and only archive metadata has been inspected for the five test panels. No held-out scores are available. The project uses public data only.
+One comparison is still open: judging the scan strategies by X-ray CT. The [rules](protocols/XRAY_AMENDMENT.md) are locked, and only archive metadata has been inspected for the five test panels. [Preflight stopped before scoring](protocols/XRAY_REHEARSAL.md#why-the-five-panel-run-is-on-hold) because scan timing could not be verified. The project uses public data only.
 
 ## Find your way around
 

@@ -25,8 +25,20 @@ These points were found on the rehearsal panel only. They are written down befor
 
 ## Second rehearsal before the five-panel run
 
-The updated inventory includes the five ultrasound archives and two complete held-out CT archives. Only metadata was inspected on held-out panels. The original program is preserved in [xray_v1.py.txt](xray_v1.py.txt) with its original fingerprint.
+At the second rehearsal the inventory included the five ultrasound archives and two complete held-out CT archives. Only metadata was inspected on held-out panels. The original program is preserved in [xray_v1.py.txt](xray_v1.py.txt) with its original fingerprint.
 
 Under step 3 of the amendment, version 2 replaces removable assertions with runtime errors, rejects duplicate or ambiguous inputs, verifies the exact check set, source files and rehearsal, and creates an exclusive start log. A previous start requires documented review under step 5. No scoring, scale, inclusion or decision rule changed.
 
 The repeat on TC-24-31-1 passed all five checks. Every saved value except the program digest matched the earlier rehearsal. This is still a rehearsal, with no blind result.
+
+## Why the five-panel run is on hold
+
+The [inventory](../results/xray_inventory.json) now covers all five held-out ultrasound archives and four complete CT archives. Only headers, file names, image sizes and scanner metadata were inspected. No held-out image or waveform was evaluated. There is no test start, partial result or verdict.
+
+- TC-24-31-2, 32-1 and 32-2 each have one numbered image series.
+- [TC-24-33-2](https://library.ucsd.edu/dc/object/bb5227101n) contains 471 F slices and 378 r1 slices. The catalog distinguishes failure, run 1 and pre-compression acquisitions. Neither stack establishes that it predates loading. Using either could compare different damage states.
+- [TC-24-33-1](https://library.ucsd.edu/dc/object/bb6216868t) began with an r4 series. Its 28,662,374,400-byte download was stopped for disk space. The partial header does not establish what the full archive contains.
+
+Version 3 preserves the [previous reader](xray_v2.py.txt) and rejects unclear timing on both multistage panels. The letters in "compression" no longer match an explicit pre-loading label. No local override can select a series by guesswork. All scoring rules remain unchanged. The third rehearsal on TC-24-31-1 passed all five checks with identical measurements.
+
+**To resume**, use storage with space for all archives and processing. Obtain acquisition records or clearly labeled pre-compression stacks from the data custodian. The catalog lists separate pre-compression VGStudio projects. The TIFF reader cannot directly read those raw projects. If conversion is needed, document the orientation, voxel spacing and intensity mapping and validate the reader on the rehearsal panel before locking it. Repeat the inventory and rehearsal first. Keep the five-panel decision rule intact.

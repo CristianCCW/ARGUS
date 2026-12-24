@@ -160,6 +160,28 @@
    ]
   ]
  },
+ "bb02099887_5_1.tar": {
+  "panel": "TC-24-31-2",
+  "bytes": 4753766400,
+  "series": {
+   "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-31-2/CT/TC-24-31-2Stacks/AE-TC-24-31-": {
+    "count": 397,
+    "first": 2000,
+    "last": 2396,
+    "size": [
+     3055,
+     2098
+    ],
+    "mode": "RGB",
+    "tags": {
+     "282": "119.99999237060547",
+     "283": "119.99999237060547",
+     "296": "2"
+    }
+   }
+  },
+  "other": []
+ },
  "bb1779969g_4_1.tar": {
   "panel": "TC-24-32-1",
   "bytes": 195194880,
@@ -479,5 +501,42 @@
     ]
    ]
   ]
+ },
+ "bb5227101n_4_1.tar": {
+  "panel": "TC-24-33-2",
+  "bytes": 9869844480,
+  "series": {
+   "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-33-2/CT/TIF Stacks/TC2433-2Fstack/TC2433-2Fs": {
+    "count": 471,
+    "first": 0,
+    "last": 470,
+    "size": [
+     3123,
+     2128
+    ],
+    "mode": "RGB",
+    "tags": {
+     "282": "119.99999237060547",
+     "283": "119.99999237060547",
+     "296": "2"
+    }
+   },
+   "mnt/qumulo/KimH_SE/1_Backups_CurrentStudents&Projects/AndrewEllison/Data Repository/Flat Panel/TC-24-33-2/CT/TIF Stacks/TC2433-2r1stack/TC2433-2r1s": {
+    "count": 378,
+    "first": 0,
+    "last": 377,
+    "size": [
+     3123,
+     2162
+    ],
+    "mode": "RGB",
+    "tags": {
+     "282": "119.99999237060547",
+     "283": "119.99999237060547",
+     "296": "2"
+    }
+   }
+  },
+  "other": []
  }
 }
