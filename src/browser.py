@@ -58,11 +58,23 @@ def launch(script, *options, page="ARGUS.html", timeout=400):
 def result(script, *options):
     """Run a script that ends by calling report(text), and return that text."""
     script = "const report=t=>{document.body.textContent='REPORT['+t+']END'}\n" + script
-    dom, _ = launch(
-        script, STILL, *options, "--virtual-time-budget=900000", "--timeout=380000", "--dump-dom"
-    )
-    found = re.search(r"<body[^>]*>REPORT\[(.*?)\]END", dom, re.S)
-    return found[1] if found else "no report"
+    for attempt in range(2):
+        dom, stderr = launch(
+            script,
+            STILL,
+            *options,
+            "--virtual-time-budget=900000",
+            "--timeout=380000",
+            "--dump-dom",
+        )
+        found = re.search(r"<body[^>]*>REPORT\[(.*?)\]END", dom, re.S)
+        if found:
+            return found[1]
+        if "Uncaught" in stderr or attempt:
+            raise RuntimeError(
+                f"Chrome produced no report on launch {attempt + 1}: {stderr[-800:]}"
+            )
+    raise RuntimeError("Chrome produced no report")
 
 
 def screenshot(script, file, size, *options):
