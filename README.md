@@ -1,14 +1,20 @@
-# ARGUS
+# ARGUS | Adaptive ultrasonic inspection of aerospace composites
 
-**Where is the hidden damage, and when is the answer wrong?**
+**Python · PyTorch · Offline browser demo**
 
-A dropped tool can crack a composite aircraft skin inside and leave almost no mark. ARGUS tests ways to find that damage with few measurements, on public aerospace and factory data, and reports the tests that failed next to the ones that worked.
+ARGUS replays ultrasonic scans to test where a probe should sample next. It follows the boundary of suspected damage beneath a composite surface.
 
-**Open [ARGUS.html](ARGUS.html).** It is one offline file for desktop and phone, with nothing to install or upload. [Paper](manuscript.pdf) · [Video](demo.mp4) · [Full results](docs/RESULTS.md)
+In simulations using scans of six carbon-fiber specimens, adaptive scanning improved mean damage-map overlap from **0.587 to 0.689** compared with a regular grid. Both methods used 24 of 256 available readings. The tradeoff was probe travel, which rose from 128 to 382 mm. [Compare inspection times](docs/REVIEW.md).
+
+[Watch the demo](demo.mp4) · [Read the paper](manuscript.pdf) · [Reproduce the results](docs/REPRODUCE.md) · [Data and licenses](docs/DATA.md)
+
+## Explore a scan
+
+[Download ARGUS.html](https://github.com/CristianCCW/ARGUS/raw/refs/heads/main/ARGUS.html) and open the saved file in a browser. The demo works offline and requires no installation.
 
 ![The ARGUS app: a holographic aircraft with the left wing selected](figures/overview.png)
 
-Drag the capsule from **Aircraft** to **Real scan** to go from the airframe, through the plies, into a measured ultrasound scan. Press **/** to ask ARGUS a question. Its answers are looked up in the saved results, and there is no chatbot behind them.
+Drag the slider from **Aircraft** to **Real scan** to go from the airframe, through the plies, into a measured ultrasound scan. Press **/** to ask ARGUS a question. Answers come from the saved experiment results.
 
 ## What held up
 
